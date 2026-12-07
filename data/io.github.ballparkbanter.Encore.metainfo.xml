@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Encore contributors -->
+<component type="desktop-application">
+  <id>io.github.ballparkbanter.Encore</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Encore</name>
+  <summary>Play videos, pick up where you stopped</summary>
+  <developer id="io.github.ballparkbanter">
+    <name>BallParkBanter</name>
+  </developer>
+  <description>
+    <p>
+      Encore is a video player made for Linux phones first. It plays nearly any video file,
+      remembers where you stopped, turns sideways for full screen, and is careful with the
+      battery.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Opens videos from Files, Downloads and attachments, or a web address</li>
+      <li>Picks up where you stopped, with a one-tap Start over</li>
+      <li>Full screen when you turn the phone, also with the rotation lock on</li>
+      <li>Speed, audio track and subtitles (from the file or a matching .srt)</li>
+      <li>Stops drawing when hidden, pauses when the screen goes off, and keeps the phone
+        awake only while a video plays</li>
+      <li>Waits and says why on a slow connection instead of stuttering</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.ballparkbanter.Encore.desktop</launchable>
+  <url type="homepage">https://github.com/BallParkBanter/encore</url>
+  <url type="bugtracker">https://github.com/BallParkBanter/encore/issues</url>
+  <url type="vcs-browser">https://github.com/BallParkBanter/encore</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#F3C7A6</color>
+    <color type="primary" scheme_preference="dark">#5A2A10</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <provides>
+    <binary>encore</binary>
+    <mediatype>video/mp4</mediatype>
+    <mediatype>video/quicktime</mediatype>
+    <mediatype>video/x-matroska</mediatype>
+    <mediatype>video/webm</mediatype>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-07">
+      <description><p>First version: plays any video file, picks up where you stopped, turns sideways for full screen, speed, audio track and subtitles, and saves battery while hidden or with the screen off.</p></description>
+    </release>
+  </releases>
+</component>

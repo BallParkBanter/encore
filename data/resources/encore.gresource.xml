@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/ballparkbanter/Encore">
+    <file>style.css</file>
+    <file>silk.png</file>
+  </gresource>
+  <gresource prefix="/io/github/ballparkbanter/Encore/icons/scalable/apps">
+    <file alias="io.github.ballparkbanter.Encore.svg">../icons/io.github.ballparkbanter.Encore.svg</file>
+  </gresource>
+</gresources>

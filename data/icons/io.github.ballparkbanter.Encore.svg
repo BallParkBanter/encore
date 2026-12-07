@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- TEMPORARY icon for Encore 0.1.0 (encore #15 picks the real one). Burnt copper, from the
+       round 2 color sheet. To drop in the picked icon: replace this file, run scripts/icons.sh. -->
+  <defs>
+    <linearGradient id="ebg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#E58842"/><stop offset="1" stop-color="#A24C1C"/></linearGradient>
+    <linearGradient id="esh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="8" y="12" width="112" height="108" rx="24" fill="#A24C1C"/>
+  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#ebg)"/>
+  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#esh)"/>
+  <path d="M50 38 V86 L94 62 Z" fill="#A24C1C" stroke="#A24C1C" fill-opacity=".35" stroke-opacity=".35" stroke-width="12" stroke-linejoin="round" transform="translate(0 4)"/>
+  <path d="M50 38 V86 L94 62 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+</svg>

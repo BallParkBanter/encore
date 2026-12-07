@@ -1,0 +1,4 @@
+Figtree Bold (fonts/Figtree-Bold.ttf), used for Encore's titles and buttons.
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license text is at https://openfontlicense.org/open-font-license-official-text/

@@ -1,0 +1,115 @@
+/* Encore 0.1.0 (encore #1): the Homefront look in Burnt copper (Bo, 2026-12-07, color 7).
+   Every number is from the mockup source (mockups/2026-12-06-first-version/src/index.html, the
+   copper values from mockups/2026-12-07-colors/src/colors.json option 7); the checklist is
+   docs/mockup-specs/encore-0.1.0.md.
+   bg #180C06 · base (sheets) #2A1910 · float #22130A · accent #C8692E · pressed #A9531F
+   text on accent #1A0A03 · tint (icons, back arrows) #F3C7A6 · text #FEF8F4
+   played part of the line #F18E55 (lighter copper: 3.25:1 over a bright video, the
+   accent itself is 2.05:1; encore #1 comment 2026-12-07) · amber #FFB340 */
+
+window.encore, window.encore > contents { background: #000; color: #FEF8F4; }
+
+.encore button.mi label, .encore button.mi { font-weight: 400; }
+
+/* ---------------- start screen ---------------- */
+.start { background-color: #180C06; background-image: url("resource:///io/github/ballparkbanter/Encore/silk.png");
+  background-size: 100% auto; background-position: 0 -30px; background-repeat: no-repeat; }
+.big { font-family: Figtree; font-weight: 700; font-size: 32px; color: #FEF8F4; }
+.meta { font-size: 14px; color: alpha(#FEF8F4, 0.7); }
+.btn-big { min-height: 50px; border-radius: 25px; padding: 0 12px; font-family: Figtree; font-weight: 700; font-size: 16px;
+  box-shadow: none; border: none; }
+.btn-acc { background: #C8692E; color: #1A0A03; }
+.btn-acc:active { background: #A9531F; }
+.btn-gr { background: alpha(#FEF8F4, 0.12); color: #FEF8F4; }
+.btn-gr:active { background: alpha(#FEF8F4, 0.20); }
+.lbl { font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; color: alpha(#FEF8F4, 0.6); }
+.recent { border-radius: 20px; background: alpha(#180C06, 0.46); box-shadow: inset 0 1px 0 alpha(#F3C7A6, 0.32); }
+.recent > row, .recent row { padding: 10px 12px; background: none; border-bottom: 1px solid alpha(#FFFFFF, 0.07); min-height: 0; }
+.recent row:last-child { border-bottom: none; }
+.recent row:active { background: alpha(#FEF8F4, 0.06); }
+list.recent { background: transparent; }
+.th2 { border-radius: 10px; background: #2A1910; }
+.badge { font-size: 10.5px; font-weight: 700; background: alpha(#000, 0.62); padding: 1px 5px; border-radius: 7px; color: #fff; }
+.rt-title { font-weight: 600; font-size: 15px; }
+.encore label.rt-acc { font-size: 13px; font-weight: 600; color: #C8692E; }
+.encore label.rt-dim { font-size: 13px; color: alpha(#FEF8F4, 0.66); }
+.empty { font-size: 14px; color: alpha(#FEF8F4, 0.7); padding: 18px 16px; }
+
+/* round icon button (the ... in the start nav and in the player's top bar) */
+.rb { min-width: 36px; min-height: 36px; padding: 0; border-radius: 999px; background: alpha(#FEF8F4, 0.12); color: #FEF8F4; box-shadow: none; border: none; }
+.rb:active { background: alpha(#FEF8F4, 0.22); }
+
+/* ---------------- player ---------------- */
+.vtop { background: alpha(#180C06, 0.90); box-shadow: inset 0 -0.5px alpha(#F3C7A6, 0.14); }
+.vtop .back { min-width: 44px; min-height: 44px; padding: 0; color: #F3C7A6; background: none; box-shadow: none; border: none; }
+.vt { font-size: 16px; font-weight: 650; }
+.vs { font-size: 13px; color: alpha(#FEF8F4, 0.58); }
+
+.fl { background: alpha(#22130A, 0.74); box-shadow: 0 0 0 0.5px alpha(#F3C7A6, 0.12), inset 0 1px 0 alpha(#F3C7A6, 0.24), 0 10px 28px alpha(#000, 0.45); }
+.flsolid { background: alpha(#2A1910, 0.97); box-shadow: 0 0 0 0.5px alpha(#F3C7A6, 0.10), inset 0 1px 0 alpha(#F3C7A6, 0.24), 0 14px 36px alpha(#000, 0.5); }
+.circ { border-radius: 999px; padding: 0; color: #FEF8F4; border: none; min-width: 0; min-height: 0; }
+.circ:active { background: alpha(#22130A, 0.9); }
+.circ.tint { color: #F3C7A6; }
+.skip-n { font-size: 9.5px; font-weight: 750; }
+.skip-n.big { font-size: 10.5px; }
+.scrub { border-radius: 20px; }
+.tm { font-size: 13px; font-weight: 650; font-feature-settings: "tnum"; color: #FEF8F4; }
+.tm.r { color: alpha(#FEF8F4, 0.62); }
+.pb { min-width: 36px; min-height: 36px; padding: 0; border-radius: 999px; color: #FEF8F4; background: none; box-shadow: none; border: none; }
+.pb:active { background: alpha(#FEF8F4, 0.14); }
+.chip { border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 650; color: #FEF8F4; }
+.chip .acc { color: #C8692E; }
+.chip-btn { padding: 0; min-height: 0; min-width: 0; background: none; box-shadow: none; border: none; color: #C8692E; font-size: 13.5px; font-weight: 650; }
+.namechip { border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 650; }
+.bubble { border-radius: 14px; padding: 6px 12px; }
+.bubble-t { font-size: 20px; font-weight: 750; font-feature-settings: "tnum"; }
+.bubble-s { font-size: 12px; color: alpha(#FEF8F4, 0.62); }
+
+.card { border-radius: 22px; padding: 18px 16px 16px; }
+.card-t { font-family: Figtree; font-weight: 700; font-size: 18px; }
+.card-p { font-size: 14px; color: alpha(#FEF8F4, 0.70); }
+.warn { color: #FFB340; }
+.encore button.pill { padding: 0 16px; min-height: 46px; border-radius: 999px; font-family: Figtree; font-weight: 700; font-size: 16px; border: none; box-shadow: none; }
+.pill.acc { background: #C8692E; color: #1A0A03; }
+.pill.acc:active { background: #A9531F; }
+.pill.gr { background: alpha(#FEF8F4, 0.12); color: #FEF8F4; }
+.bufcard { border-radius: 22px; padding: 14px 16px; }
+.buf-t { font-family: Figtree; font-weight: 700; font-size: 16px; }
+.buf-p { font-size: 13.5px; color: alpha(#FEF8F4, 0.7); }
+.hint { border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 650; }
+
+/* ---------------- the ... sheet ---------------- */
+.scrim { background: alpha(#000, 0.5); }
+.sheet { background: #2A1910; border-radius: 28px 28px 0 0; box-shadow: inset 0 1px 0 alpha(#F3C7A6, 0.22); padding: 10px 16px 34px; }
+.sheet.land { border-radius: 28px; padding: 10px 16px 16px; }
+.grab { min-width: 40px; min-height: 5px; border-radius: 3px; background: alpha(#FEF8F4, 0.35); }
+.sh-t { font-family: Figtree; font-weight: 700; font-size: 19px; }
+.sh-s { font-size: 13px; color: alpha(#FEF8F4, 0.6); }
+.sub-t { font-family: Figtree; font-weight: 700; font-size: 19px; }
+.sub-back { min-width: 22px; min-height: 22px; padding: 0; color: #F3C7A6; background: none; box-shadow: none; border: none; }
+.grp { background: alpha(#FEF8F4, 0.07); border-radius: 16px; box-shadow: inset 0 1px 0 alpha(#F3C7A6, 0.18); }
+.mi { min-height: 46px; padding: 0 14px; border-bottom: 1px solid alpha(#F3C7A6, 0.10); font-size: 15.5px;
+  background: none; border-radius: 0; box-shadow: none; border-top: none; border-left: none; border-right: none; color: #FEF8F4; }
+.mi:last-child { border-bottom: none; }
+button.mi:active { background: alpha(#FEF8F4, 0.06); }
+.mi .ic { color: #F3C7A6; }
+.encore label.val { color: alpha(#FEF8F4, 0.62); font-size: 14px; }
+.encore label.chev { color: alpha(#FEF8F4, 0.45); font-size: 20px; }
+.encore label.ck { color: #C8692E; font-weight: 800; }
+.seg { background: alpha(#FEF8F4, 0.07); border-radius: 14px; padding: 4px; box-shadow: inset 0 1px 0 alpha(#F3C7A6, 0.18); }
+.seg button { min-height: 36px; border-radius: 10px; padding: 0; font-size: 14.5px; font-weight: 650; font-feature-settings: "tnum";
+  background: none; box-shadow: none; border: none; color: #FEF8F4; }
+.seg button.on { background: #C8692E; color: #1A0A03; }
+.seg button.dim { color: alpha(#FEF8F4, 0.7); }
+.note { font-size: 13px; color: alpha(#FEF8F4, 0.66); }
+.kv .mi { min-height: 40px; font-size: 14.5px; }
+.kv-k { color: alpha(#FEF8F4, 0.66); }
+.kv-v { font-feature-settings: "tnum"; }
+.dot { min-width: 8px; min-height: 8px; border-radius: 50%; background: #FFB340; }
+.dot.ok { background: #57D98C; }
+.tg { min-width: 46px; min-height: 28px; border-radius: 14px; background: alpha(#FEF8F4, 0.18); }
+.tg.on { background: #C8692E; }
+.tg-k { min-width: 22px; min-height: 22px; border-radius: 50%; background: #FEF8F4; }
+
+/* address dialog */
+.addr entry { min-height: 44px; }

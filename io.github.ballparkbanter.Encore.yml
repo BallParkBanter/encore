@@ -1,0 +1,138 @@
+# Flatpak manifest for Encore (encore #1). Arch-neutral: `flatpak-builder --arch=...`.
+# The phone bundle is cross-compiled without this file: scripts/build-bundle.sh (same
+# finish-args and the same libmpv modules, read from here by nura-design/tools/build-mpv.sh).
+id: io.github.ballparkbanter.Encore
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: encore
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Web and stream addresses (Open address, encore #12).
+  - --share=network
+  # Read-only: Videos and Downloads, so the recent list can open files again, show their
+  # pictures and find a matching .srt next to a video. Files opened from anywhere else come in
+  # through the document portal (Files' Open With, the file chooser); Open With and the
+  # subtitle picker go through the OpenURI and FileChooser portals.
+  - --filesystem=xdg-videos:ro
+  - --filesystem=xdg-download:ro
+  # Files that Files opens from Nextcloud (gvfs, read-only).
+  - --filesystem=xdg-run/gvfs:ro
+  # Turning the phone turns a video to full screen even with the rotation lock on
+  # (backroom #9): the accelerometer from iio-sensor-proxy, claimed only while a video shows.
+  - --system-talk-name=net.hadess.SensorProxy
+  # Battery (encore #3): pause when the screen goes off. Phosh's screen saver signal
+  # (ActiveChanged) and logind's PrepareForSleep. The idle inhibit while playing (#4) goes
+  # through the Inhibit portal and needs nothing here.
+  - --talk-name=org.gnome.ScreenSaver
+  - --system-talk-name=org.freedesktop.login1
+  # Phosh's on-screen keyboard for the address box (nura_ui::keyboard).
+  - --talk-name=sm.puri.OSK0
+  # Videos: libmpv, built below with only what the player needs (same three modules as
+  # Backroom). Decoding uses the runtime's FFmpeg; H.264 and HEVC come from
+  # org.freedesktop.Platform.codecs-extra (the runtime pulls it in).
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/encore/cargo
+    CARGO_NET_OFFLINE: 'true'
+modules:
+  # libmpv (the same recipe as Backroom's, nura-design/tools/build-mpv.sh reads it from here).
+  - name: libass
+    buildsystem: meson
+    config-opts:
+      - -Ddefault_library=shared
+      - -Dfontconfig=enabled
+      - -Ddirectwrite=disabled
+      - -Dcoretext=disabled
+      - -Dlibunibreak=disabled
+      - -Dasm=disabled
+      - -Dtest=disabled
+      - -Dcompare=disabled
+      - -Dprofile=disabled
+      - -Dfuzz=disabled
+      - -Dcheckasm=disabled
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: git
+        url: https://github.com/libass/libass.git
+        tag: 0.17.5
+        commit: 4a05d8127f525943ebf45fdc6497c9e665947f0d
+  - name: libplacebo
+    buildsystem: meson
+    config-opts:
+      - -Dvulkan=disabled
+      - -Dopengl=enabled
+      - -Dgl-proc-addr=disabled
+      - -Dd3d11=disabled
+      - -Dglslang=disabled
+      - -Dshaderc=disabled
+      - -Dlcms=enabled
+      - -Ddovi=enabled
+      - -Dlibdovi=disabled
+      - -Dunwind=disabled
+      - -Dxxhash=disabled
+      - -Ddemos=false
+      - -Dtests=false
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: git
+        url: https://code.videolan.org/videolan/libplacebo.git
+        tag: v7.387.0
+        commit: 275f7dea27924cdd34ab2e6c20e448b6bc4fab65
+  - name: mpv
+    buildsystem: meson
+    config-opts:
+      - --auto-features=disabled
+      - -Dlibmpv=true
+      - -Dcplayer=false
+      - -Dtests=false
+      - -Dbuild-date=false
+      - -Dgl=enabled
+      - -Dplain-gl=enabled
+      - -Dpulse=enabled
+      - -Dlcms2=enabled
+      - -Diconv=enabled
+      - -Dzlib=enabled
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share
+    sources:
+      - type: git
+        url: https://github.com/mpv-player/mpv.git
+        tag: v0.42.0
+        commit: b0841e8c4d156b8403dc1876c4cbd9011eb583f3
+  - name: encore
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --locked
+      - install -Dm755 target/release/encore /app/bin/encore
+      - install -Dm644 data/io.github.ballparkbanter.Encore.desktop /app/share/applications/io.github.ballparkbanter.Encore.desktop
+      - install -Dm644 data/io.github.ballparkbanter.Encore.metainfo.xml /app/share/metainfo/io.github.ballparkbanter.Encore.metainfo.xml
+      - install -Dm644 data/icons/io.github.ballparkbanter.Encore.svg /app/share/icons/hicolor/scalable/apps/io.github.ballparkbanter.Encore.svg
+      - for s in 16 24 32 48 64 128 256 512; do install -Dm644 data/icons/hicolor/${s}x${s}/apps/io.github.ballparkbanter.Encore.png /app/share/icons/hicolor/${s}x${s}/apps/io.github.ballparkbanter.Encore.png; done
+      - install -Dm644 data/fonts/Figtree-Bold.ttf /app/share/fonts/Figtree-Bold.ttf
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - target
+          - build
+          - dist
+          - .flatpak-builder
+          - mockups
+      # Vendored crates for the offline build. Generate with:
+      #   python3 flatpak-cargo-generator.py Cargo.lock -o build-aux/cargo-sources.json
+      # (nura-ui and nura-player are path dependencies on ../nura-design, as in Backroom.)
+      - build-aux/cargo-sources.json

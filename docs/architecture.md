@@ -1,6 +1,6 @@
 # Encore architecture (stage 1, encore #1)
 
-*Written 2026-12-06. Research and mockup only. Nothing here is built until Bo says yes to the mockup.*
+*Written 2026-12-06 (stage 1). Built as Encore 0.1.0 on 2026-12-07: see "What 0.1.0 built" at the end.*
 
 Encore is a phone-native video player for the Nura phone (Poco X3 NFC, Adreno 618, Phosh, 360x800).
 It is Backroom's mpv player screen as its own app: open any video from Files, Downloads or an
@@ -161,3 +161,58 @@ What the screen shows comes from mpv properties, not guesses: `paused-for-cache`
 - Remote files from Files (Nextcloud through gvfs): mpv reads the gvfs FUSE path; seeking speed over
   FUSE is unmeasured. Fallback: a loopback relay as in Backroom.
 - Which screen-blank signal Phosh sends (above).
+
+* * *
+
+## What 0.1.0 built (2026-12-07)
+
+Bo's decisions: auto-resume with a 6 s "Picked up at 12:34 · Start over" chip; color 7, Burnt
+copper `#C8692E` (the played part of the line is the lighter copper `#F18E55`, 3.25:1 over a bright
+video); homefront makes Encore the default at install (the setting to pick any video app is
+encore #14, not built); the icon is temporary (encore #15 picks it; every size comes from
+`data/icons/io.github.ballparkbanter.Encore.svg` through `scripts/icons.sh`).
+
+**`nura-player`** lives in `~/projects/nura-design/crates/nura-player` (a crate next to nura-ui;
+nura-design has no workspace file, each crate stands alone):
+
+| Module | Status |
+|---|---|
+| `engine` | Backroom 0.5.1's `mpv.rs`, plus: options from the app (`Opts::client_name`, `start`, `extra`), `set_library_path` instead of Backroom's env var, `set_drawing` (mpv `SKIP_RENDERING` while hidden), `set_video_decoding` (`vid=no` through `mpv_command_async`: the blocking call aborts mpv, because tearing the video output down waits for the render thread, which is the main thread), `tracks()` |
+| `tilt` | Backroom 0.5.1's `tilt.rs`; the fake-sensor bus is passed in (`Tilt::with_bus`) |
+| `turn` | Backroom's full screen and turning rules as a tested state machine, plus `place_turned`. New: with the rotation lock off, when Phosh turns the window after Encore already turned the picture, Encore stops turning (it was turned twice in the VM) |
+| `rule`, `behind` | Backroom's play rule and the less-eager falling-behind check (backroom #10), unchanged |
+| `power` | new: `Visibility` (#2), `ScreenWatch` (#3), `Awake` (#4) |
+| `positions` | new: resume store, keys, the 10 s / last 5 % rule |
+| `stream` | new: the cache settings of this doc and the 3 s to 10 s stall wait (`ytdl` dropped: the bundled mpv has no such option) |
+
+The controls stay in Encore (`src/player.rs`, `src/sheet.rs`) for now.
+
+**libmpv recipe:** `nura-design/tools/build-mpv.sh <app repo> [arch]` (moved from Backroom; reads the
+app's own manifest). Encore's `scripts/build-bundle.sh` calls it. Backroom keeps and uses its own
+`scripts/build-mpv.sh` until it switches; its 0.5.1 bundle still builds from a clean clone
+(`46af949`, 2026-12-07) against this nura-design.
+
+### Battery: what the Nura VM copy showed
+
+| Issue | Signal used | Result (VM, Phosh) |
+|---|---|---|
+| #2 hidden | GTK toplevel `suspended`/`minimized`, unmapped, or on a phone-sized screen not active for 2 s | Phosh's top panel over Encore: drawing stops at once, video decoding (`vid=no`) after 2 s, sound plays on. CPU 46.6 % of a core playing, 1.7 % hidden, 43.7 % back on screen |
+| #3 screen off | Phosh's `org.gnome.ScreenSaver.ActiveChanged(true)` (session bus) and logind `PrepareForSleep(true)` | The power key (QMP `sendkey power`) blanks the screen and Encore pauses; it stays paused when the screen comes back. On the phone itself still to confirm (homefront convo), but it is the same Phosh. If neither name has an owner, Info says "Not known here" |
+| #4 awake | `gtk::Application::inhibit(IDLE)` | Portal → `org.gnome.SessionManager.Inhibit` (flags 8, idle) on play, `Uninhibit` on pause, when hidden and on quit |
+
+### How Backroom switches later (unchanged plan, now concrete)
+
+1. Wait for backroom #9 work to settle (0.5.1 is merged: done).
+2. Backroom adds `nura-player = { path = "../../../nura-design/crates/nura-player" }`, deletes
+   `ui/mpv.rs`, `ui/tilt.rs`, `ui/behind.rs` and writes `use nura_player::{engine as mpv, tilt, behind};`.
+   Code changes: `mpv::Opts` gains `client_name: "Backroom"`, `start: None`,
+   `extra: nura_player::engine::backroom_cache()` (keeps its 48/16 MiB read-ahead); its
+   `CUMULUS_DEV_LIBMPV` becomes a `set_library_path` call; its `CUMULUS_DEV_MPV_OPTS` go into
+   `extra`; `Tilt::new()` becomes `Tilt::with_bus(demo_var("CUMULUS_DEMO_SENSOR_BUS"))`; the play
+   rule in `cumulus-core/src/media.rs` calls `nura_player::rule` (or keeps its copy, it is pure).
+3. Optionally the turn rules: Backroom's `tilted`/`full_from_button`/`turned` become calls to
+   `nura_player::turn::Turn` (this also gets the lock-off fix above).
+4. `scripts/build-bundle.sh` calls `../nura-design/tools/build-mpv.sh "$PWD" "$ARCH"` and the
+   old script goes to the archive.
+5. One Backroom release, gated by its review gate and the four checks; the control positions must
+   still measure as 0.5.1.

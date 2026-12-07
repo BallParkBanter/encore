@@ -1,0 +1,31 @@
+[package]
+name = "encore"
+description = "Encore: a phone-native video player for the Nura phone (mpv engine, battery first)"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+rust-version = "1.92"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
+nura-ui = { path = "../nura-design/crates/nura-ui" }
+# The player engine shared with Backroom (libmpv opened at run time: no crate links it).
+nura-player = { path = "../nura-design/crates/nura-player" }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[build-dependencies]
+nura-build = { path = "../nura-design/crates/nura-build" }
+
+# Debug builds without debug info for dependencies (small disk).
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+opt-level = 3
