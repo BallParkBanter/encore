@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <!-- TEMPORARY icon for Encore 0.1.0 (encore #15 picks the real one). Burnt copper, from the
-       round 2 color sheet. To drop in the picked icon: replace this file, run scripts/icons.sh. -->
-  <defs>
-    <linearGradient id="ebg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#E58842"/><stop offset="1" stop-color="#A24C1C"/></linearGradient>
-    <linearGradient id="esh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  </defs>
-  <rect x="8" y="12" width="112" height="108" rx="24" fill="#A24C1C"/>
-  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#ebg)"/>
-  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#esh)"/>
-  <path d="M50 38 V86 L94 62 Z" fill="#A24C1C" stroke="#A24C1C" fill-opacity=".35" stroke-opacity=".35" stroke-width="12" stroke-linejoin="round" transform="translate(0 4)"/>
-  <path d="M50 38 V86 L94 62 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><radialGradient id="cg" cx=".85" cy=".9" r=".9"><stop offset="0" stop-color="#E8873F" stop-opacity=".95"/><stop offset=".55" stop-color="#C8692E" stop-opacity=".35"/><stop offset="1" stop-color="#C8692E" stop-opacity="0"/></radialGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="ag" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><rect x="32" y="32" width="448" height="448" rx="104" fill="#2A120A"/><rect x="32" y="32" width="448" height="448" rx="104" fill="url(#cg)"/><circle cx="256" cy="256" r="136" fill="none" stroke="rgba(243,199,166,.55)" stroke-width="28"/><path d="M256 120 A136 136 0 0 1 392 256" fill="none" stroke="#FF8A3D" stroke-width="44" stroke-linecap="round" filter="url(#ag)" opacity=".8"/><path d="M256 120 A136 136 0 0 1 392 256" fill="none" stroke="#FF8A3D" stroke-width="28" stroke-linecap="round"/><path d="M224 200 L320 256 L224 312 Z" fill="#FFF4EA"/><rect x="32" y="32" width="448" height="448" rx="104" fill="url(#hl)"/><rect x="35" y="35" width="442" height="442" rx="101" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="6"/></svg>

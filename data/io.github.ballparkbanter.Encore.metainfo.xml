@@ -51,6 +51,7 @@
     <mediatype>video/webm</mediatype>
   </provides>
   <releases>
+    <release version="0.1.1" date="2026-12-07"><description><p>The new app icon: a copper glass player.</p></description></release>
     <release version="0.1.0" date="2026-12-07">
       <description><p>First version: plays any video file, picks up where you stopped, turns sideways for full screen, speed, audio track and subtitles, and saves battery while hidden or with the screen off.</p></description>
     </release>
