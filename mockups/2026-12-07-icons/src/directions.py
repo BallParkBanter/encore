@@ -203,3 +203,74 @@ D.append(dict(letter="J", short="Slice", name="Slice to go", style="Abstract geo
         f'<circle cx="240" cy="270" r="74" fill="{P}"/>'
         + play(246, 270, 76),
         f'<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0843F"/><stop offset="1" stop-color="{P}"/></linearGradient>')))
+
+
+# ===================================================================================================
+# Round 2 (2026-12-07): Bo wants Coda's current icon as Encore's, with the coral parts in Encore's orange.
+# Coda's icon is 128 x 128: tile x8 y8 112 rx26, ring r34 w7, arc from 12 o'clock to 3 o'clock, play triangle.
+# Drawn here at 4x (512) with the same geometry so the shape is identical; only the colors change.
+import os as _os
+
+def coda_shape(tile_defs, tile_fill, ring, arc, tri, extra_under="", extra_over="", arc_glow=None):
+    glow = (f'<path d="M256 120 A136 136 0 0 1 392 256" fill="none" stroke="{arc_glow}" stroke-width="44" '
+            f'stroke-linecap="round" filter="url(#ag)" opacity=".8"/>') if arc_glow else ""
+    return svg(
+        f'<rect x="32" y="32" width="448" height="448" rx="104" fill="{tile_fill}"/>{extra_under}'
+        f'<circle cx="256" cy="256" r="136" fill="none" stroke="{ring}" stroke-width="28"/>{glow}'
+        f'<path d="M256 120 A136 136 0 0 1 392 256" fill="none" stroke="{arc}" stroke-width="28" stroke-linecap="round"/>'
+        f'<path d="M224 200 L320 256 L224 312 Z" fill="{tri}"/>{extra_over}',
+        tile_defs + '<filter id="ag" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>')
+
+_CODA_NOW = open(_os.path.expanduser("~/projects/coda/data/icons/io.github.ballparkbanter.Coda.svg")).read()
+
+R2_ITEMS = [
+    dict(letter="E1", short="Teal + orange", name="Teal and orange", style="Literal swap: the teal stays, coral becomes orange",
+         idea="Exactly your words: Coda's icon with every coral part turned orange. Teal and orange is the classic movie-poster color grade.",
+         svg=coda_shape('<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#146f80"/>'
+                        '<stop offset=".45" stop-color="#5E5A6E"/><stop offset=".78" stop-color="#C8692E"/><stop offset="1" stop-color="#F08A3E"/></linearGradient>',
+                        "url(#g)", "#f5f5f7", "#FF8A3D", "#f5f5f7", arc_glow="#FFB070")),
+    dict(letter="E2", short="All copper", name="All copper", style="Full swap: the whole tile in copper",
+         idea="Every color moved into Encore's family: deep copper into burnt copper, with an ember-orange arc so it stays bright.",
+         svg=coda_shape('<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A3414"/>'
+                        '<stop offset=".55" stop-color="#C8692E"/><stop offset="1" stop-color="#E8873F"/></linearGradient>',
+                        "url(#g)", "#FFF4EA", "#FFC58A", "#FFF4EA", arc_glow="#FFD9A8")),
+    dict(letter="E3", short="Amber", name="Copper to amber", style="Brighter gradient, lit arc",
+         idea="Burnt copper warming into amber. The ring is dimmed and the arc is the bright part: how far you have watched.",
+         svg=coda_shape('<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9531F"/>'
+                        '<stop offset=".6" stop-color="#D9772F"/><stop offset="1" stop-color="#F2A33A"/></linearGradient>',
+                        "url(#g)", "rgba(255,244,234,.45)", "#FFF4EA", "#FFF4EA")),
+    dict(letter="E4", short="Glass", name="Copper glass", style="Glass tile, in the Homefront look",
+         idea="A dark glass tile lit from the corner by a copper glow. The arc glows like a filament.",
+         svg=coda_shape('<radialGradient id="cg" cx=".85" cy=".9" r=".9"><stop offset="0" stop-color="#E8873F" stop-opacity=".95"/>'
+                        '<stop offset=".55" stop-color="#C8692E" stop-opacity=".35"/><stop offset="1" stop-color="#C8692E" stop-opacity="0"/></radialGradient>'
+                        '<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/>'
+                        '<stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+                        "#2A120A", "rgba(243,199,166,.55)", "#FF8A3D", "#FFF4EA", arc_glow="#FF8A3D",
+                        extra_under='<rect x="32" y="32" width="448" height="448" rx="104" fill="url(#cg)"/>',
+                        extra_over='<rect x="32" y="32" width="448" height="448" rx="104" fill="url(#hl)"/>'
+                                   '<rect x="35" y="35" width="442" height="442" rx="101" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="6"/>')),
+]
+
+R2 = dict(
+    words=("I feel like the Coda icon should be the Encore icon, but where it's got the coral variation colors it "
+           "would be the orange ones instead... make these?"),
+    intro=("I took Coda's icon as it is today (same tile, ring, arc and play button, drawn at the same proportions) "
+           "and made four color versions in Encore's burnt copper family, with warmer orange highlights so none of "
+           "them goes muddy. Coda gets its own new music icon on its own page (coda #11); on these home screens "
+           "Coda already wears my pick from that page, so you can see the two side by side."),
+    example='"E1" or "E2 but with the E1 arc"',
+    pick="E1",
+    pick_why=("It is your words taken literally: the teal stays, the coral turns orange. Teal against orange is the "
+              "film-poster look, which fits a video player, and it stays clearly apart from Coda's new coral icon."),
+    groups=[dict(title="Coda's design, four ways in copper",
+                 note="Left: Coda's icon as it is today, for comparison. Then the four Encore versions.",
+                 original=(_CODA_NOW, "Coda now"), items=R2_ITEMS)],
+    r1_summary="Round 1 (you passed): ten shapes in burnt copper",
+)
+
+_CODA_PICK = _os.path.expanduser("~/projects/.icon-wt/coda/mockups/2026-12-07-icons/icons/C1-vinyl-record.svg")
+NEIGHBORS = [("huddle", "Huddle", None), ("coda", "Coda", _CODA_PICK), ("backroom", "Backroom", None),
+             ("homebase", "Homebase", None), ("family", "Family", None), ("reel", "Reel", None),
+             ("notebook", "Notebook", None), ("shoebox", "Shoebox", None), ("waypoint", "Waypoint", None),
+             ("vault", "Vault", None), ("reprise", "Reprise", None), ("homefront", "Settings", None)]
+NEIGHBORS_NOTE = "Coda is shown with my pick from its new icon page (C1, the vinyl record, coda #11), since this icon is moving to Encore."
