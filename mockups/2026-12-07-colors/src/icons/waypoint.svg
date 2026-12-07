@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 104 104">
+  <!-- Waypoint on Nura: a lime route from a start dot to a lime pin on a dark tile
+       (nura-design/mockups/waypoint, About screen). -->
+  <defs>
+    <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3326"/>
+      <stop offset="1" stop-color="#151912"/>
+    </linearGradient>
+  </defs>
+  <rect width="104" height="104" rx="26" fill="url(#ag)"/>
+  <path d="M20 78 C38 70 30 52 50 46 S70 30 82 24" fill="none" stroke="#c9ee4f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="20" cy="78" r="7" fill="#fff"/>
+  <path d="M82 12 C72 12 66 19 66 27 C66 37 82 50 82 50 S98 37 98 27 C98 19 92 12 82 12z" fill="#c9ee4f" stroke="#14180a" stroke-width="3"/>
+  <circle cx="82" cy="27" r="5" fill="#14180a"/>
+</svg>

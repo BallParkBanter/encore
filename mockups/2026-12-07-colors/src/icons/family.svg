@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Family app icon: the tablet app's artwork (open lime pin around three linked people,
+       openfamily-app-icon.svg) on the Nura suite's glass tile. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C3036"/>
+      <stop offset="1" stop-color="#141519"/>
+    </linearGradient>
+    <radialGradient id="hi" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#A3E635" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#A3E635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#glow)"/>
+  <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#hi)"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="30.5" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+  <g transform="translate(64 66) scale(0.40) translate(-128 -129)">
+    <path d="M179 49 C165 36 147 28 128 28 C80 28 44 65 44 112 C44 163 87 204 128 230 C169 204 212 163 212 112 C212 94 207 78 198 62" fill="none" stroke="#A3E635" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="198" cy="62" r="11" fill="#D9F99D"/>
+    <path d="M128 88 L100 126 M128 88 L156 126" fill="none" stroke="#F4F5F7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="128" cy="88" r="14" fill="#F4F5F7"/>
+    <circle cx="100" cy="126" r="13" fill="#F4F5F7"/>
+    <circle cx="156" cy="126" r="13" fill="#F4F5F7"/>
+  </g>
+</svg>

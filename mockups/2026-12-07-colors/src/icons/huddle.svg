@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Huddle app icon "C0": coral speech bubble with a white voice wave and a darker side edge.
+       Source: huddle-branding src/round9/C0.svg (round 9, picked by Bo 2026-11-25). -->
+  <defs>
+    <linearGradient id="huddle-side" gradientUnits="userSpaceOnUse" x1="-4" x2="116" y1="0" y2="0">
+      <stop offset="0" stop-color="#c01c28"/>
+      <stop offset="0.05" stop-color="#f66151"/>
+      <stop offset="0.12" stop-color="#e01b24"/>
+      <stop offset="0.88" stop-color="#e01b24"/>
+      <stop offset="0.95" stop-color="#f66151"/>
+      <stop offset="1" stop-color="#c01c28"/>
+    </linearGradient>
+  </defs>
+  <!-- side edge: the bubble shifted 4 px down -->
+  <path d="M22.269 84.240A50 50 0 1 1 53.059 108.296L14.074 108.422Z" fill="url(#huddle-side)"/>
+  <!-- bubble face -->
+  <path d="M22.269 80.240A50 50 0 1 1 53.059 104.296L14.074 104.422Z" fill="#f66151"/>
+  <!-- voice wave: five rounded bars -->
+  <path d="M29 52L29 60A5 5 0 0 0 39 60L39 52A5 5 0 0 0 29 52ZM45 42L45 70A5 5 0 0 0 55 70L55 42A5 5 0 0 0 45 42ZM61 32L61 80A5 5 0 0 0 71 80L71 32A5 5 0 0 0 61 32ZM77 44L77 68A5 5 0 0 0 87 68L87 44A5 5 0 0 0 77 44ZM93 52L93 60A5 5 0 0 0 103 60L103 52A5 5 0 0 0 93 52Z" fill="#ffffff"/>
+</svg>

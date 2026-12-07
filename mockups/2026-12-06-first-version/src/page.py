@@ -2,6 +2,8 @@
 """Build the phone review page for encore #1 (first version mockup).
 Usage: python3 page.py OUT_DIR   (writes OUT_DIR/index.html; copy ../out/*.png and ../mockup.png to OUT_DIR/img)"""
 import html
+import json
+import os
 import sys
 
 out = sys.argv[1] if len(sys.argv) > 1 else "."
@@ -32,6 +34,54 @@ PHONES = [
      "Says why in plain words and what to do. Shown here: 4K HDR, too heavy for this phone. Other reasons use the same card: no decoder for this format, a broken file, or the connection lost for 20 seconds (then the button is Try again, and you keep your place)."),
 ]
 
+# ---- Pick a color (2026-12-07): numbers come from ../../2026-12-07-colors/src/colors.json (colors.py) ----
+CJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../2026-12-07-colors/src/colors.json")))
+e = html.escape
+
+
+def sw(hexv, label):
+    return f'<span class="sw"><i style="background:{hexv}"></i>{e(label)} <code>{hexv}</code></span>'
+
+
+def ok(v, need):
+    return f'<b class="{"ok" if v >= need else "low"}">{v:.1f}</b>' + ("" if v >= need else " too low")
+
+
+app_rows = "".join(f'<tr><td><i class="dot2" style="background:{a["hex"]}"></i>{e(a["name"])}</td><td><code>{a["hex"]}</code></td><td>{e(a["word"])}</td></tr>'
+                   for a in CJ["apps"])
+color_rows = []
+for o in CJ["options"]:
+    n, pick = o["n"], o["n"] == CJ["pick"]
+    near = ", ".join(f"{a} ({d})" for a, d in o["nearest"])
+    figs = "".join(f'<figure><a href="img/colors/c{n}-{p}.png"><img src="img/colors/c{n}-{p}.png" loading="lazy"></a><figcaption>{t}</figcaption></figure>'
+                   for p, t in (("p2", "Playing, over a bright sky"), ("p10", "Start screen"), ("p7", "The ... menu, over a dark video")))
+    figs += (f'<figure class="hm"><a href="img/colors/c{n}-home.png"><img src="img/colors/c{n}-home.png" loading="lazy"></a>'
+             f'<figcaption>The icon on the home screen, next to Reel</figcaption></figure>')
+    color_rows.append(f'''<div class="opt{" pick" if pick else ""}" id="color{n}" style="--a:{o["acc"]}">
+<div class="oh"><img class="ico" src="img/colors/c{n}-icon.png"><div><div class="on"><span class="num">{n}</span>{e(o["name"])}{' <span class="mp">My pick</span>' if pick else ""}</div>
+<div class="why">{e(o["why"].capitalize())}.</div></div></div>
+<div class="sws">{sw(o["acc"], "Color")}{sw(o["pressed"], "Pressed")}{sw(o["on"], "Text on it")}{sw(o["tint"], "Icon tint")}</div>
+<p class="nums">Text on the buttons {ok(o["c_text"], 4.5)} (needs 4.5) · the line when it sits on a bright video in full screen {ok(o["c_line_bright"], 3)}, on a dark one {ok(o["c_line_dark"], 3)} (needs 3) · closest app colors: {e(near)}</p>
+<div class="row">{figs}</div></div>''')
+ref = CJ["ref"]
+PICK = next(o for o in CJ["options"] if o["n"] == CJ["pick"])
+COLORS = f'''<h1>Encore: pick a color</h1>
+<div class="ctx">
+<p><b>What this is:</b> the same three Encore screens and a draft app icon in six colors, so you can pick Encore's own color (<a href="{GITEA}/1">encore #1</a>). You already chose the rest: it picks up where you stopped with a Start over chip, and the homefront convo makes Encore the video app when it installs it (with a setting to switch, <a href="{GITEA}/14">#14</a>).</p>
+<p><b>Answer with the number</b> (for example "2"), or "none, try more like 3".</p>
+</div>
+<h2>Colors the other apps already use</h2>
+<p class="small">Encore should not look like any of these on the home screen or in the app switcher. Reel is the one that matters most: it is the other video app, and it is pink to purple, which is why magenta was a worry.</p>
+<table class="apps">{app_rows}</table>
+<p class="small">Ruled out before drawing: teal (Family, Reprise), violet (Notebook), blue (Backroom, and Shoptalk's coming Mattermost blue), lime (Waypoint), amber (Homebase). The "closest app colors" numbers below are color distance: under 10 is easy to mix up, 15 and up is clearly different.</p>
+<h2>The six</h2>
+<p class="small">Swipe each row sideways for the three screens and the home screen. The other numbers are how readable things are (higher is better; Homefront green today scores {ref["c_line_bright"]:.1f} for the line over a bright video).</p>
+{"".join(color_rows)}
+<div class="ctx"><p><b>My pick: {CJ["pick"]}, {e(PICK["name"])}.</b> It is the only one with nothing like it on the home screen (no other icon is yellow), it is the easiest to read over any video of the six, and it is the warm cinema-lights color. The nearest app color is Homebase's amber, but Homebase's icon is orange and it is not a video app, so the two will not get mixed up.</p></div>
+<p class="small"><a href="img/colors/color-sheet.png">All six on one sheet</a></p>
+<hr class="cut">
+'''
+
 rows = []
 for pid, tag, title, cap in PHONES:
     rows.append(
@@ -49,9 +99,17 @@ h1{{font-size:24px;margin:4px 0 8px}}h2{{font-size:20px;margin:30px 0 6px;color:
 figure{{margin:0;flex:0 0 min(82vw,380px);scroll-snap-align:start}}figure.wide{{flex-basis:min(92vw,620px)}}figure img{{width:100%;border-radius:18px;display:block}}
 .tag{{display:inline-block;background:#29D694;color:#06140E;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:6px}}
 figcaption{{font-size:14px;color:#C9E9DC;margin-top:6px}}figcaption b{{color:#fff}}
+table.apps{{border-collapse:collapse;font-size:14px;width:100%;max-width:520px}}table.apps td{{padding:4px 6px;border-bottom:1px solid rgba(167,241,213,.12)}}
+.dot2{{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}}code{{font-size:13px;color:#C9E9DC}}
+.opt{{background:#0b2018;border-radius:18px;padding:12px 12px 4px;margin:14px 0;border-left:6px solid var(--a)}}.opt.pick{{box-shadow:0 0 0 2px var(--a)}}
+.oh{{display:flex;gap:12px;align-items:center}}.ico{{width:60px;height:60px}}.on{{font-size:21px;font-weight:700}}.num{{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--a);color:#111;margin-right:8px;font-size:17px}}
+.mp{{background:var(--a);color:#111;font-size:12px;padding:3px 9px;border-radius:10px;vertical-align:3px;margin-left:6px}}.why{{font-size:14px;color:#C9E9DC}}
+.sws{{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 4px;font-size:13px}}.sw i{{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}}
+.nums{{font-size:13.5px;color:#C9E9DC;margin:6px 0}}.ok{{color:#A7F1D5}}.low{{color:#FFB340}}
+.opt figure{{flex-basis:min(62vw,250px)}}.opt figure.hm{{flex-basis:min(70vw,300px)}}hr.cut{{border:0;border-top:2px solid rgba(167,241,213,.25);margin:36px 0 20px}}
 .notes{{font-size:14.5px;color:#C9E9DC;padding-left:18px}}.notes li{{margin:6px 0}}
 </style></head><body>
-<h1>Encore: your own video player, first version</h1>
+{COLORS}<h1>Encore: your own video player, first version</h1>
 <div class="ctx">
 <p><b>What this is:</b> mockups (drawings, not the app yet) of Encore, the phone video player you decided on today (<a href="{GITEA}/1">encore #1</a>). It is Backroom's video player screen as its own app, in the Homefront look.</p>
 <p><b>Why:</b> no player on Flathub plays your iPhone videos smoothly on the phone except the mpv engine (homefront #113), and none of the mpv ones is made for a phone. Encore uses the same engine as Backroom, so both apps share one player and a fix in one is a fix in both.</p>

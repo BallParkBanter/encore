@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#f6609a"/><stop offset="1" stop-color="#9b3fd6"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2588F"/><stop offset="1" stop-color="#B44BE0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="12" width="112" height="108" rx="24" fill="#6e2aa6"/>
+  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#sheen)"/>
+  <path d="M54 92 C70 104 92 104 108 100" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="54" cy="56" r="36" fill="#ffffff"/>
+  <circle cx="54.0" cy="35.0" r="8" fill="#c94aa8"/><circle cx="74.0" cy="49.5" r="8" fill="#c94aa8"/><circle cx="66.3" cy="73.0" r="8" fill="#c94aa8"/><circle cx="41.7" cy="73.0" r="8" fill="#c94aa8"/><circle cx="34.0" cy="49.5" r="8" fill="#c94aa8"/>
+  <circle cx="54" cy="56" r="6" fill="#c94aa8"/>
+  <circle cx="90" cy="88" r="21" fill="#3b1580" fill-opacity=".55" stroke="#fff" stroke-opacity=".95" stroke-width="2.5"/>
+  <path d="M80 84 a12 12 0 0 1 14 -10" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M85 78 V98 L102 88 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

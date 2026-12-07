@@ -1,0 +1,232 @@
+<!doctype html>
+<!-- Encore color options (encore #1, 2026-12-07). The first-version phones 2, 7 and 10 with every
+     Homefront color swapped for CSS variables, filled per option from palette.js (made by colors.py).
+     One piece: colors.html#c3-p2 (p2 player, p7 menu, p10 start, icon, home). -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Figtree; src: url(../../2026-12-06-first-version/src/Figtree-Bold.ttf), url(/home/bobray/projects/nura-design/mockups/auth-looks/img/Figtree-Bold.ttf); font-weight: 700; }
+body { margin: 0; background: var(--bg); color: var(--txt); font-family: "Adwaita Sans", sans-serif; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; padding: 24px; }
+.cap { font: 700 17px Figtree; color: var(--txt); margin: 0 0 10px 2px; width: 360px; }
+.phone { position: relative; width: 360px; height: 800px; overflow: hidden; border-radius: 18px; background: #000; color: var(--txt); font-size: 15px; }
+.phone.land { width: 800px; height: 360px; }
+.sb { position: absolute; left: 0; top: 0; width: 360px; height: 30px; z-index: 9; }
+.home { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; z-index: 9; }
+.home::after { content: ""; position: absolute; left: 130px; width: 100px; top: 10px; height: 4px; border-radius: 4px; background: rgba(var(--txt-rgb),.55); }
+.silk { background: var(--silk) center/cover; }
+svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.new { }
+
+/* ---------- player ---------- */
+.vtop { position: absolute; left: 0; right: 0; top: 30px; height: 56px; background: rgba(var(--bg-rgb),.90); box-shadow: inset 0 -0.5px rgba(var(--tint-rgb),.14); display: flex; align-items: center; padding: 0 10px 0 4px; gap: 4px; }
+.vtop .b { width: 44px; height: 44px; display: grid; place-items: center; color: var(--tint); }
+.vtop .tt { flex: 1; min-width: 0; }
+.vtop .vt { font-size: 16px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtop .vs { font-size: 13px; color: rgba(var(--txt-rgb),.58); margin-top: 1px; }
+.rb { width: 36px; height: 36px; border-radius: 50%; background: rgba(var(--txt-rgb),.12); display: grid; place-items: center; color: var(--txt); flex: none; }
+.frame { position: absolute; left: 0; width: 360px; height: 202px; background-size: cover; background-position: center; }
+/* Float over video, Homefront tint */
+.fl { background: rgba(var(--fl-rgb),.74); box-shadow: 0 0 0 .5px rgba(var(--tint-rgb),.12), inset 0 1px 0 rgba(var(--tint-rgb),.24), 0 10px 28px rgba(0,0,0,.45); }
+.flsolid { background: rgba(var(--base-rgb),.97); box-shadow: 0 0 0 .5px rgba(var(--tint-rgb),.10), inset 0 1px 0 rgba(var(--tint-rgb),.24), 0 14px 36px rgba(0,0,0,.5); }
+.circ { position: absolute; border-radius: 999px; display: grid; place-items: center; color: var(--txt); }
+.skip { font-size: 9.5px; font-weight: 750; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-42%); }
+.scrub { position: absolute; left: 12px; right: 12px; height: 52px; border-radius: 20px; display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; }
+.tm { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--txt); width: 40px; }
+.tm.r { color: rgba(var(--txt-rgb),.62); text-align: right; width: 44px; }
+.track { position: relative; flex: 1; height: 4px; border-radius: 4px; background: rgba(var(--txt-rgb),.18); }
+.track .buf { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: rgba(var(--txt-rgb),.40); }
+.track .pos { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--acc); }
+.track .th { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--txt); box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.pb { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; color: var(--txt); flex: none; }
+.chip { position: absolute; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 650; color: var(--txt); white-space: nowrap; }
+.chip .g { color: var(--acc); }
+.bubble { position: absolute; border-radius: 14px; padding: 6px 12px; text-align: center; }
+.bubble b { font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; } .bubble span { display: block; font-size: 12px; color: rgba(var(--txt-rgb),.62); }
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.card { position: absolute; left: 20px; right: 20px; border-radius: 22px; padding: 18px 16px 16px; text-align: center; }
+.card h3 { margin: 10px 0 6px; font: 700 18px Figtree; }
+.card p { margin: 0 0 14px; font-size: 14px; line-height: 1.4; color: rgba(var(--txt-rgb),.70); }
+.pill { height: 46px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 16px Figtree; margin-top: 8px; }
+.pill.acc { background: var(--acc); color: var(--on); } .pill.gr { background: rgba(var(--txt-rgb),.12); color: var(--txt); }
+
+/* ---------- Homefront sheets and menus (Files menus look) ---------- */
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: rgb(var(--base-rgb)); border-radius: 28px 28px 0 0; padding: 10px 16px 34px; box-shadow: inset 0 1px 0 rgba(var(--tint-rgb),.22); }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: rgba(var(--txt-rgb),.35); margin: 0 auto 12px; }
+.sh-t { font: 700 19px Figtree; margin: 0 4px 2px; }
+.sh-s { font-size: 13px; color: rgba(var(--txt-rgb),.6); margin: 0 4px 12px; }
+.sub { display: flex; align-items: center; gap: 8px; margin: 0 2px 12px; font: 700 19px Figtree; }
+.sub svg { color: var(--tint); }
+.grp { background: rgba(var(--txt-rgb),.07); border-radius: 16px; margin-bottom: 10px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(var(--tint-rgb),.18); }
+.mi { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-bottom: 1px solid rgba(var(--tint-rgb),.10); font-size: 15.5px; }
+.mi:last-child { border: 0; }
+.mi .ic { width: 22px; display: grid; place-items: center; color: var(--tint); flex: none; }
+.mi .t { flex: 1; }
+.mi .val { color: rgba(var(--txt-rgb),.62); font-size: 14px; }
+.mi .chev { color: rgba(var(--txt-rgb),.45); font-size: 20px; margin-left: 2px; }
+.mi .ck { color: var(--acc); font-weight: 800; }
+.lbl { font-size: 12.5px; font-weight: 700; letter-spacing: .5px; color: rgba(var(--txt-rgb),.6); margin: 4px 6px 6px; text-transform: uppercase; }
+.seg { display: flex; gap: 4px; background: rgba(var(--txt-rgb),.07); border-radius: 14px; padding: 4px; margin-bottom: 12px; box-shadow: inset 0 1px 0 rgba(var(--tint-rgb),.18); }
+.seg span { flex: 1; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 14.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.seg .on { background: var(--acc); color: var(--on); }
+.note { font-size: 13px; color: rgba(var(--txt-rgb),.66); margin: -2px 6px 12px; line-height: 1.4; }
+.kv .mi { min-height: 40px; font-size: 14.5px; }
+.kv .mi .t { color: rgba(var(--txt-rgb),.66); flex: none; width: 118px; }
+.kv .mi .v { flex: 1; text-align: right; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.tg { width: 46px; height: 28px; border-radius: 14px; background: rgba(var(--txt-rgb),.18); position: relative; }
+.tg i { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--txt); }
+
+/* Files (Homefront) */
+.nav { position: absolute; top: 30px; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 8px 14px; color: var(--tint); font-weight: 600; font-size: 17px; }
+.sp { flex: 1; }
+.big { position: absolute; left: 18px; top: 84px; font: 700 32px Figtree; }
+.meta { position: absolute; left: 18px; top: 126px; opacity: .7; font-size: 14px; }
+.grid { position: absolute; left: 14px; right: 14px; top: 160px; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px 10px; }
+.it i { display: block; aspect-ratio: 1; border-radius: 14px; background-size: cover; background-position: center; position: relative; }
+.it b { display: block; font-size: 13px; margin-top: 6px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.it u { position: absolute; right: 6px; bottom: 6px; text-decoration: none; font-size: 11px; font-weight: 700; background: rgba(0,0,0,.6); padding: 1px 6px; border-radius: 8px; color: #fff; }
+.it.sel i { box-shadow: 0 0 0 3px var(--acc); }
+.shade { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.menu { position: absolute; left: 24px; right: 24px; }
+.menu .grp { background: rgba(var(--base-rgb),.96); box-shadow: inset 0 1px 0 rgba(var(--tint-rgb),.22); margin-bottom: 8px; }
+.menu .mi { min-height: 42px; }
+.mi.new { outline-offset: -3px; }
+.prev { display: flex; gap: 12px; align-items: center; background: rgb(var(--base-rgb)); border-radius: 18px; padding: 10px 12px; margin-bottom: 8px; box-shadow: inset 0 1px 0 rgba(var(--tint-rgb),.25); }
+.prev i { width: 48px; height: 48px; border-radius: 10px; background-size: cover; background-position: center; flex: none; }
+.prev b { display: block; font-size: 15px; } .prev small { opacity: .65; font-size: 12.5px; }
+.mi.red, .mi.red .ic { color: #FF8A80; }
+
+/* Start screen */
+.btns { position: absolute; left: 16px; right: 16px; display: flex; gap: 10px; }
+.btns span { flex: 1; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 16px Figtree; }
+.b1 { background: var(--acc); color: var(--on); } .b2 { background: rgba(var(--txt-rgb),.12); color: var(--txt); }
+.list { position: absolute; left: 12px; right: 12px; border-radius: 20px; background: rgba(var(--bg-rgb),.46); box-shadow: inset 0 1px 0 rgba(var(--tint-rgb),.32); overflow: hidden; }
+.rr { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.rr:last-child { border: 0; }
+.th2 { width: 104px; height: 58px; border-radius: 10px; background-size: cover; background-position: center; position: relative; flex: none; overflow: hidden; }
+.th2 .rbar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.28); }
+.th2 .rbar i { display: block; height: 4px; background: var(--acc); }
+.th2 u { position: absolute; right: 5px; top: 5px; text-decoration: none; font-size: 10.5px; font-weight: 700; background: rgba(0,0,0,.62); padding: 1px 5px; border-radius: 7px; color: #fff; }
+.rt { flex: 1; min-width: 0; }
+.rt b { display: block; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt small { display: block; opacity: .66; font-size: 13px; margin-top: 2px; }
+.rt small.g { color: var(--acc); opacity: 1; font-weight: 600; }
+
+.only .row { padding: 0; gap: 0; } .only .cap { display: none; } .only .fig { display: none; } .only .fig.show { display: block; } .only .phone { border-radius: 0; }
+.only .foot { display: none; }
+
+.appicon { width: 128px; height: 128px; display: block; }
+#icon { width: 128px; height: 128px; background: transparent; }
+#home { position: relative; width: 360px; height: 400px; overflow: hidden; background: url(../../2026-12-06-first-version/src/silk-blur.png) center/cover; }
+#home .g { position: absolute; left: 14px; right: 14px; top: 18px; display: grid; grid-template-columns: repeat(4,1fr); gap: 16px 6px; }
+.ap { text-align: center; font-size: 12.5px; color: #EDF8F4; }
+.ap img, .ap .appicon { width: 60px; height: 60px; display: block; margin: 0 auto 5px; }
+.ap span { display: block; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.piece { display: none; } .piece.show { display: block; }
+</style><script src="palette.js"></script></head><body style="background:transparent">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <path id="back" d="M15 5l-7 7 7 7"/>
+  <path id="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+  <path id="fs" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+  <path id="fsx" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+  <path id="rew" d="M12 3.8a8.2 8.2 0 1 1-8.2 8.2M12 3.8l2.6-2.3M12 3.8l2.6 2.3"/>
+  <path id="fwd" d="M12 3.8a8.2 8.2 0 1 0 8.2 8.2M12 3.8l-2.6-2.3M12 3.8l-2.6 2.3"/>
+  <path id="speed" d="M5 17a8 8 0 1 1 14 0M12 13l3.5-4"/>
+  <path id="info" d="M12 11v5.5M12 7.8v.1M3.4 12a8.6 8.6 0 1 0 17.2 0 8.6 8.6 0 1 0-17.2 0"/>
+  <path id="open" d="M13.5 4.5h6v6M19.5 4.5l-8 8M17.5 13.5v4.2a1.8 1.8 0 0 1-1.8 1.8H6.3a1.8 1.8 0 0 1-1.8-1.8V8.3a1.8 1.8 0 0 1 1.8-1.8h4.2"/>
+  <path id="cc" d="M3.5 6.5h17v11h-17zM10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/>
+  <path id="note" d="M9 18V5.5l10-2V16M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+  <path id="loop" d="M4 12V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 12v2.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/>
+  <path id="file" d="M6 3.5h8l4 4v13H6zM14 3.5v4h4"/>
+  <path id="link" d="M10 14a4 4 0 0 0 5.7 0l3.3-3.3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0L5 13.3A4 4 0 0 0 10.7 19l1.2-1.2"/>
+  <path id="warn" d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1"/>
+  <path id="play" d="M7 4.5v15l12-7.5z"/>
+  <path id="cut" d="M6 8a2.5 2.5 0 1 0 0-.01M6 18.5a2.5 2.5 0 1 0 0-.01M8 9.5l11 8M8 16.5l11-8"/>
+  <path id="copy" d="M8 8h11v12H8zM5 16V4h11"/>
+  <path id="mv" d="M4 12h15M14 7l5 5-5 5"/>
+  <path id="pen" d="M4 20l1-4L16 5l3 3L8 19z"/>
+  <path id="box" d="M4 7h16v13H4zM4 7l2-3h12l2 3M10 11h4"/>
+  <path id="mail" d="M3.5 6h17v12h-17zM3.5 6l8.5 7 8.5-7"/>
+  <path id="trash" d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.2h9L17.5 7M10 11v5M14 11v5"/>
+  <path id="dots" d="M5 12h.01M12 12h.01M19 12h.01"/>
+  <path id="search" d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20"/>
+</defs></svg>
+<div class="piece" id="w-p2"><div class="phone" id="p2"><img class="sb" src="../../2026-12-06-first-version/src/statusbar.png">
+  <div class="frame" style="top:302px; background-image:url(../../2026-12-06-first-version/src/coast.jpg)"></div>
+  <div class="circ fl" style="left:80px; top:379px; width:48px; height:48px"><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9"><use href="#rew"/></svg><span class="skip">10</span></div>
+  <div class="circ fl" style="left:144px; top:367px; width:72px; height:72px"><svg width="30" height="30" viewBox="0 0 24 24" style="fill:var(--txt)"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg></div>
+  <div class="circ fl" style="left:232px; top:379px; width:48px; height:48px"><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9"><use href="#fwd"/></svg><span class="skip">10</span></div>
+  <div class="vtop"><div class="b"><svg class="i" width="24" height="24" viewBox="0 0 24 24" stroke-width="2.4"><use href="#back"/></svg></div>
+    <div class="tt"><div class="vt">Coast walk.mov</div><div class="vs">Videos &middot; 1080p &middot; 2.6 GB</div></div>
+    <span class="rb"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="3.2"><use href="#dots"/></svg></span></div>
+  <div class="chip flsolid new" style="left:50%; transform:translateX(-50%); top:654px">Picked up at 31:20 &nbsp;&middot;&nbsp; <span class="g">Start over</span></div>
+  <div class="scrub fl" style="top:708px">
+    <div class="tm">31:20</div><div class="track"><div class="buf" style="left:0; width:58%"></div><div class="pos" style="width:52%"></div><div class="th" style="left:52%"></div></div><div class="tm r">-26:49</div>
+    <div class="pb"><svg class="i" width="21" height="21" viewBox="0 0 24 24" stroke-width="2"><use href="#spk"/></svg></div>
+    <div class="pb"><svg class="i" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2"><use href="#fs"/></svg></div></div>
+  <div class="home"></div></div></div>
+<div class="piece" id="w-p7"><div class="phone" id="p7"><img class="sb" src="../../2026-12-06-first-version/src/statusbar.png">
+  <div class="frame" style="top:302px; background-image:url(../../2026-12-06-first-version/src/lake.jpg)"></div>
+  <div class="vtop"><div class="b"><svg class="i" width="24" height="24" viewBox="0 0 24 24" stroke-width="2.4"><use href="#back"/></svg></div>
+    <div class="tt"><div class="vt">Lake at dusk.mp4</div><div class="vs">Videos &middot; 1080p &middot; 1.1 GB</div></div>
+    <span class="rb"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="3.2"><use href="#dots"/></svg></span></div>
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sh-t">Lake at dusk.mp4</div><div class="sh-s">12:41 of 24:16 · keeps playing behind this</div>
+    <div class="lbl">Speed</div>
+    <div class="seg new"><span>0.5x</span><span>0.75x</span><span class="on">1x</span><span>1.25x</span><span>1.5x</span><span>2x</span></div>
+    <div class="grp">
+      <div class="mi"><span class="ic"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><use href="#note"/></svg></span><span class="t">Audio track</span><span class="val">English &middot; Stereo</span><span class="chev">&rsaquo;</span></div>
+      <div class="mi"><span class="ic"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><use href="#cc"/></svg></span><span class="t">Subtitles</span><span class="val">Off</span><span class="chev">&rsaquo;</span></div>
+      <div class="mi"><span class="ic"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><use href="#loop"/></svg></span><span class="t">Loop</span><span class="tg"><i></i></span></div></div>
+    <div class="grp">
+      <div class="mi"><span class="ic"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><use href="#info"/></svg></span><span class="t">Info</span><span class="val">Software decoding</span><span class="chev">&rsaquo;</span></div>
+      <div class="mi"><span class="ic"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><use href="#open"/></svg></span><span class="t">Open With&hellip;</span></div></div>
+  </div>
+  <div class="home"></div></div></div>
+<div class="piece" id="w-p10"><div class="phone silk" id="p10"><img class="sb" src="../../2026-12-06-first-version/src/statusbar.png">
+  <div class="nav"><span class="sp"></span><span class="rb"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="3.2"><use href="#dots"/></svg></span></div>
+  <div class="big">Encore</div><div class="meta">Videos you played on this phone</div>
+  <div class="btns" style="top:166px"><span class="b1"><svg class="i" width="19" height="19" viewBox="0 0 24 24" stroke-width="2.3"><use href="#file"/></svg>Open file</span><span class="b2"><svg class="i" width="19" height="19" viewBox="0 0 24 24" stroke-width="2.2"><use href="#link"/></svg>Open address</span></div>
+  <div class="lbl" style="position:absolute; left:20px; top:240px">Recent</div>
+  <div class="list" style="top:266px">
+    <div class="rr"><div class="th2" style="background-image:url(../../2026-12-06-first-version/src/lake.jpg)"><div class="rbar"><i style="width:52%"></i></div></div><div class="rt"><b>Lake at dusk.mp4</b><small class="g">12:34 of 24:16</small><small>Videos &middot; today</small></div></div>
+    <div class="rr"><div class="th2" style="background-image:url(../../2026-12-06-first-version/src/coast.jpg)"><div class="rbar"><i style="width:54%"></i></div></div><div class="rt"><b>Coast walk.mov</b><small class="g">31:20 of 58:09</small><small>Nextcloud &middot; yesterday</small></div></div>
+    <div class="rr"><div class="th2" style="background-image:url(../../2026-12-06-first-version/src/dunes.jpg)"><u>3:42</u></div><div class="rt"><b>Dunes.mkv</b><small>Watched to the end</small><small>Downloads &middot; Dec 3</small></div></div>
+    <div class="rr"><div class="th2" style="background-image:url(../../2026-12-06-first-version/src/aurora.jpg)"><div class="rbar"><i style="width:18%"></i></div></div><div class="rt"><b>Aurora.webm</b><small class="g">0:13 of 1:12</small><small>Videos &middot; Dec 1</small></div></div>
+    <div class="rr"><div class="th2" style="background-image:url(../../2026-12-06-first-version/src/bars.jpg)"><u>0:30</u></div><div class="rt"><b>Test pattern.mp4</b><small>Watched to the end</small><small>Videos &middot; Nov 29</small></div></div>
+  </div>
+  <div class="home"></div></div></div>
+<div class="piece" id="w-icon"><div id="icon"><svg class="appicon" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="ebg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color:var(--i1)"/><stop offset="1" style="stop-color:var(--i2)"/></linearGradient>
+ <linearGradient id="esh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <rect x="8" y="12" width="112" height="108" rx="24" style="fill:var(--i3)"/>
+ <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#ebg)"/>
+ <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#esh)"/>
+ <path d="M50 38 V86 L94 62 Z" style="fill:var(--i3);stroke:var(--i3)" fill-opacity=".35" stroke-opacity=".35" stroke-width="12" stroke-linejoin="round" transform="translate(0 4)"/>
+ <path d="M50 38 V86 L94 62 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+</svg></div></div>
+<div class="piece" id="w-home"><div id="home"><div class="g"><div class="ap"><img src="icons/huddle.svg"><span>Huddle</span></div><div class="ap"><img src="icons/coda.svg"><span>Coda</span></div><div class="ap"><img src="icons/backroom.svg"><span>Backroom</span></div><div class="ap"><img src="icons/homebase.svg"><span>Homebase</span></div><div class="ap"><img src="icons/family.svg"><span>Family</span></div><div class="ap"><img src="icons/reel.svg"><span>Reel</span></div><div class="ap me"><svg class="appicon" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="ebg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color:var(--i1)"/><stop offset="1" style="stop-color:var(--i2)"/></linearGradient>
+ <linearGradient id="esh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <rect x="8" y="12" width="112" height="108" rx="24" style="fill:var(--i3)"/>
+ <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#ebg)"/>
+ <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#esh)"/>
+ <path d="M50 38 V86 L94 62 Z" style="fill:var(--i3);stroke:var(--i3)" fill-opacity=".35" stroke-opacity=".35" stroke-width="12" stroke-linejoin="round" transform="translate(0 4)"/>
+ <path d="M50 38 V86 L94 62 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+</svg><span>Encore</span></div><div class="ap"><img src="icons/notebook.svg"><span>Notebook</span></div><div class="ap"><img src="icons/shoebox.svg"><span>Shoebox</span></div><div class="ap"><img src="icons/waypoint.svg"><span>Waypoint</span></div><div class="ap"><img src="icons/vault.svg"><span>Vault</span></div><div class="ap"><img src="icons/reprise.svg"><span>Reprise</span></div><div class="ap"><img src="icons/homefront.svg"><span>Settings</span></div><div class="ap"><img src="icons/shoptalk.svg"><span>Shoptalk</span></div></div></div></div>
+<script>
+const [c, w] = location.hash.slice(1).split('-');
+const o = OPTS.find(x => 'c' + x.n === c) || OPTS[0];
+const rgb = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
+const mixw = (h, t) => '#' + [1,3,5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * t + 255 * (1 - t)).toString(16).padStart(2, '0')).join('');
+const txt = mixw(o.tint, .12);
+const mix2 = (a, b, t) => '#' + [1,3,5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * t + parseInt(b.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, '0')).join('');
+const r = document.documentElement.style;
+const set = { '--acc': o.acc, '--on': o.on, '--tint': o.tint, '--tint-rgb': rgb(o.tint), '--bg': o.bg, '--bg-rgb': rgb(o.bg),
+  '--base-rgb': rgb(o.base), '--fl-rgb': rgb(o.fl), '--txt': txt, '--txt-rgb': rgb(txt), '--silk': `url(silk-${o.n}.png)`,
+  '--i1': o.icon[0], '--i2': mix2(o.icon[0], o.icon[1], .55), '--i3': o.icon[1] };
+for (const k in set) r.setProperty(k, set[k]);
+document.body.style.background = w === 'icon' || w === 'home' ? 'transparent' : o.bg;
+document.getElementById('w-' + (w || 'p2')).classList.add('show');
+</script></body></html>

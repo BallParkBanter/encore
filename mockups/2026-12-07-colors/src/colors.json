@@ -1,0 +1,344 @@
+{
+ "apps": [
+  {
+   "name": "Huddle",
+   "hex": "#FF6450",
+   "word": "coral (2nd #D63A78)",
+   "src": "huddle/src/main.rs ACCENT"
+  },
+  {
+   "name": "Coda",
+   "hex": "#FF6B4A",
+   "word": "coral orange",
+   "src": "coda style.css accent_bg_color"
+  },
+  {
+   "name": "Homebase",
+   "hex": "#F2B33D",
+   "word": "hearth amber",
+   "src": "homebase accent_css"
+  },
+  {
+   "name": "Shoebox",
+   "hex": "#F1E2C4",
+   "word": "sand",
+   "src": "shoebox accent_css"
+  },
+  {
+   "name": "Waypoint",
+   "hex": "#C9EE4F",
+   "word": "signal lime",
+   "src": "waypoint style.css"
+  },
+  {
+   "name": "Homefront, Shoptalk today",
+   "hex": "#29D694",
+   "word": "green",
+   "src": "homefront.css"
+  },
+  {
+   "name": "Family",
+   "hex": "#2EC4B6",
+   "word": "teal",
+   "src": "family accent_css"
+  },
+  {
+   "name": "Reprise",
+   "hex": "#2190A4",
+   "word": "deep teal",
+   "src": "reprise accent_bg_color"
+  },
+  {
+   "name": "Backroom",
+   "hex": "#4AA8FF",
+   "word": "sky blue",
+   "src": "backroom accent_bg_color"
+  },
+  {
+   "name": "Shoptalk, planned",
+   "hex": "#1C58D9",
+   "word": "Mattermost blue",
+   "src": "Mattermost Denim theme button"
+  },
+  {
+   "name": "Vault",
+   "hex": "#C9D4E4",
+   "word": "steel",
+   "src": "vault ACCENT"
+  },
+  {
+   "name": "Notebook",
+   "hex": "#9B7BFF",
+   "word": "violet",
+   "src": "notebook ACCENT"
+  },
+  {
+   "name": "Reel",
+   "hex": "#F2588F",
+   "word": "pink to purple #B44BE0",
+   "src": "reel accent_css"
+  }
+ ],
+ "options": [
+  {
+   "n": 1,
+   "name": "Magenta",
+   "why": "the first guess, kept as the baseline",
+   "acc": "#E546C8",
+   "pressed": "#C42EA8",
+   "on": "#1F0619",
+   "tint": "#F6C4EC",
+   "icon": [
+    "#F06AD6",
+    "#8E1B79"
+   ],
+   "bg": "#160B13",
+   "base": "#281824",
+   "fl": "#20121C",
+   "c_text": 5.5,
+   "c_line_bright": 2.22,
+   "c_line_dark": 5.46,
+   "c_line_track": 1.14,
+   "c_sheet": 4.85,
+   "c_tint": 11.25,
+   "nearest": [
+    [
+     "Reel",
+     10
+    ],
+    [
+     "Huddle",
+     12
+    ]
+   ],
+   "oklch": [
+    0.66,
+    0.236,
+    336
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Marquee gold",
+   "why": "the bulbs around a cinema sign",
+   "acc": "#FFD23F",
+   "pressed": "#E8B400",
+   "on": "#1E1602",
+   "tint": "#FFE9A8",
+   "icon": [
+    "#FFE066",
+    "#E0A000"
+   ],
+   "bg": "#130F04",
+   "base": "#241D0B",
+   "fl": "#1C1706",
+   "c_text": 12.42,
+   "c_line_bright": 5.32,
+   "c_line_dark": 13.06,
+   "c_line_track": 2.1,
+   "c_sheet": 11.58,
+   "c_tint": 13.92,
+   "nearest": [
+    [
+     "Homebase",
+     8
+    ],
+    [
+     "Waypoint",
+     10
+    ]
+   ],
+   "oklch": [
+    0.88,
+    0.162,
+    91
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Projector cyan",
+   "why": "the beam from the back of the room",
+   "acc": "#3DE3FF",
+   "pressed": "#12BFE0",
+   "on": "#03181D",
+   "tint": "#B8F3FF",
+   "icon": [
+    "#4FE6FF",
+    "#0B7FB0"
+   ],
+   "bg": "#021216",
+   "base": "#092227",
+   "fl": "#041B1F",
+   "c_text": 11.83,
+   "c_line_bright": 5.0,
+   "c_line_dark": 12.21,
+   "c_line_track": 1.97,
+   "c_sheet": 10.73,
+   "c_tint": 13.63,
+   "nearest": [
+    [
+     "Family",
+     12
+    ],
+    [
+     "Vault",
+     12
+    ]
+   ],
+   "oklch": [
+    0.85,
+    0.135,
+    212
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Neon orchid",
+   "why": "a neon sign over the box office",
+   "acc": "#F49BFF",
+   "pressed": "#DD72EE",
+   "on": "#230A27",
+   "tint": "#FBD6FF",
+   "icon": [
+    "#F7AEFF",
+    "#A24BC4"
+   ],
+   "bg": "#150C16",
+   "base": "#251927",
+   "fl": "#1E121F",
+   "c_text": 9.6,
+   "c_line_bright": 4.06,
+   "c_line_dark": 9.94,
+   "c_line_track": 1.6,
+   "c_sheet": 8.8,
+   "c_tint": 12.96,
+   "nearest": [
+    [
+     "Vault",
+     16
+    ],
+    [
+     "Notebook",
+     17
+    ]
+   ],
+   "oklch": [
+    0.81,
+    0.165,
+    323
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Velvet red",
+   "why": "the seats and the curtain",
+   "acc": "#F23D57",
+   "pressed": "#D0243F",
+   "on": "#1E0207",
+   "tint": "#FFC2CB",
+   "icon": [
+    "#F5566C",
+    "#9C1230"
+   ],
+   "bg": "#190B0B",
+   "base": "#2C1818",
+   "fl": "#231112",
+   "c_text": 5.23,
+   "c_line_bright": 2.08,
+   "c_line_dark": 5.04,
+   "c_line_track": 1.23,
+   "c_sheet": 4.46,
+   "c_tint": 11.06,
+   "nearest": [
+    [
+     "Reel",
+     7
+    ],
+    [
+     "Huddle",
+     8
+    ]
+   ],
+   "oklch": [
+    0.64,
+    0.215,
+    18
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Ember orange",
+   "why": "the glow of the exit signs and the snack bar",
+   "acc": "#FF8A3D",
+   "pressed": "#E86E1F",
+   "on": "#1F0C02",
+   "tint": "#FFD2B3",
+   "icon": [
+    "#FF9A52",
+    "#B8460C"
+   ],
+   "bg": "#180C06",
+   "base": "#2A1A10",
+   "fl": "#22130A",
+   "c_text": 8.05,
+   "c_line_bright": 3.33,
+   "c_line_dark": 8.09,
+   "c_line_track": 1.31,
+   "c_sheet": 7.14,
+   "c_tint": 12.06,
+   "nearest": [
+    [
+     "Coda",
+     7
+    ],
+    [
+     "Huddle",
+     9
+    ]
+   ],
+   "oklch": [
+    0.75,
+    0.167,
+    51
+   ]
+  }
+ ],
+ "ref": {
+  "n": 0,
+  "name": "Homefront green (today)",
+  "why": "",
+  "acc": "#29D694",
+  "pressed": "#1FB87E",
+  "on": "#06140E",
+  "tint": "#A7F1D5",
+  "icon": [
+   "#34C77B",
+   "#0B5E3A"
+  ],
+  "bg": "#05130C",
+  "base": "#0F2319",
+  "fl": "#091B13",
+  "c_text": 10.0,
+  "c_line_bright": 4.08,
+  "c_line_dark": 9.99,
+  "c_line_track": 1.61,
+  "c_sheet": 8.74,
+  "c_tint": 12.7,
+  "nearest": [
+   [
+    "Homefront, Shoptalk today",
+    0
+   ],
+   [
+    "Family",
+    8
+   ]
+  ],
+  "oklch": [
+   0.78,
+   0.164,
+   161
+  ]
+ },
+ "pick": 2
+}
