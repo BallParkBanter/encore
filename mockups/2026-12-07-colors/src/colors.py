@@ -50,7 +50,32 @@ OPTIONS = [
     dict(n=6, name="Ember orange", why="the glow of the exit signs and the snack bar",
          acc="#FF8A3D", pressed="#E86E1F", on="#1F0C02", tint="#FFD2B3", icon=("#FF9A52", "#B8460C")),
 ]
-PICK = 2
+for o in OPTIONS:
+    o["round"] = 1
+
+# Round 2 (Bo 2026-12-07 on round 1: "none, try more like 6"). 7-9 lean toward #6 Ember orange but away from
+# it and from Coda/Homebase; 10-12 are new directions. grad = two-tone for big surfaces (icon, Open file,
+# speed pill, the played line); acc is the solid for small things (chips, checks, times).
+ROUND2 = [
+    dict(n=7, name="Burnt copper", why="a copper pot left on the stove, deeper and browner than #6",
+         acc="#C8692E", pressed="#A9531F", on="#1A0A03", tint="#F3C7A6", icon=("#E58842", "#A24C1C")),
+    dict(n=8, name="Sunset", why="peach running into rose, the sky as the lights go down",
+         acc="#FFB49A", grad=("#FFB36B", "#E9506E"), pressed="#E8977C", on="#24080C", tint="#FFDCCD",
+         icon=("#FFBE6E", "#EE5A78")),
+    dict(n=9, name="Terracotta", why="a clay pot, the softer, earthier cousin of #6",
+         acc="#C8735A", pressed="#A85A43", on="#1C0905", tint="#F2CBBE", icon=("#E2967C", "#AE5A42")),
+    dict(n=10, name="Champagne", why="a quiet premium tone, like the trim in an old theater",
+         acc="#DDBB86", pressed="#C49F67", on="#1C1407", tint="#F3E3C6", icon=("#F3DDB0", "#C8A36A")),
+    dict(n=11, name="Slate rose", why="dusty rose with grey in it, calm next to the bright apps",
+         acc="#C98595", pressed="#AD6A7B", on="#1E0A10", tint="#F0CCD5", icon=("#DFA6B4", "#A66878")),
+    dict(n=12, name="Dusk duotone", why="ember orange melting into indigo, #6's warmth with a twist",
+         acc="#F0A4B4", grad=("#FF9A5C", "#9277FF"), pressed="#D8889A", on="#1C0A02", tint="#F9D6DE",
+         icon=("#FFA060", "#7F62FF")),
+]
+for o in ROUND2:
+    o["round"] = 2
+OPTIONS += ROUND2
+PICK = {1: 2, 2: 12}
 
 
 def hex2rgb(h):
@@ -85,13 +110,17 @@ for o in OPTIONS + [REF]:
     o["fl"] = dark(a, 0.205, 0.03)        # like rgba(10,26,19), floating controls
     # Floating control pill = fl at 74% over the video. Worst cases: bright white sky, black night.
     pill_white, pill_black = mix(o["fl"], "#FFFFFF", .74), mix(o["fl"], "#000000", .74)
-    o["c_text"] = round(cr(o["on"], a), 2)                  # button text on the accent (AA = 4.5)
-    o["c_line_bright"] = round(cr(a, pill_white), 2)        # played part of the line, bright video (UI = 3)
+    # button text on the accent (AA = 4.5); with a two-tone, the worse of the two ends
+    o["c_text"] = round(min(cr(o["on"], x) for x in [a] + list(o.get("grad", []))), 2)
+    o["c_line_bright"] = round(cr(a, pill_white), 2)   # the 4 px line uses the solid, never the two-tone        # played part of the line, bright video (UI = 3)
     o["c_line_dark"] = round(cr(a, pill_black), 2)
     o["c_line_track"] = round(cr(a, mix("#EDF8F4", pill_white, .40)), 2)  # played vs loaded part
     o["c_sheet"] = round(cr(a, o["base"]), 2)               # accent text (times, checks) on the sheet
     o["c_tint"] = round(cr(o["tint"], o["base"]), 2)
-    near = sorted(((de(a, h), n) for n, h, *_ in APPS for h in [h] + EXTRA.get(n, [])))
+    others = [(n, [h] + EXTRA.get(n, [])) for n, h, *_ in APPS]
+    if o.get("round") == 2:   # round 2 must also stay away from what Bo already passed on
+        others += [(f'#{p["n"]} {p["name"]}', [p["acc"]]) for p in OPTIONS if p.get("round") == 1]
+    near = sorted((de(a, h), n) for n, hs in others for h in hs)
     seen, nn = set(), []
     for d, n in near:
         if n not in seen:
@@ -110,7 +139,7 @@ for o in rows[:len(OPTIONS)]:
     img.save(os.path.join(OUT, f"silk-{o['n']}.png"))
 
 ref = rows.pop()
-json.dump(dict(apps=[dict(name=n, hex=h, word=w, src=s) for n, h, w, s in APPS], options=rows, ref=ref, pick=PICK),
+json.dump(dict(apps=[dict(name=n, hex=h, word=w, src=s) for n, h, w, s in APPS], options=rows, ref=ref, pick=PICK[1], pick2=PICK[2]),
           open(os.path.join(OUT, "colors.json"), "w"), indent=1)
 for o in rows + [ref]:
     print(f"{o['n']} {o['name']:17s} {o['acc']} text {o['c_text']:5} line bright {o['c_line_bright']:5} "

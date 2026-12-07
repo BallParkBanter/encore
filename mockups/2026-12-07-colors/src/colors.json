@@ -92,6 +92,7 @@
     "#F06AD6",
     "#8E1B79"
    ],
+   "round": 1,
    "bg": "#160B13",
    "base": "#281824",
    "fl": "#20121C",
@@ -129,6 +130,7 @@
     "#FFE066",
     "#E0A000"
    ],
+   "round": 1,
    "bg": "#130F04",
    "base": "#241D0B",
    "fl": "#1C1706",
@@ -166,6 +168,7 @@
     "#4FE6FF",
     "#0B7FB0"
    ],
+   "round": 1,
    "bg": "#021216",
    "base": "#092227",
    "fl": "#041B1F",
@@ -203,6 +206,7 @@
     "#F7AEFF",
     "#A24BC4"
    ],
+   "round": 1,
    "bg": "#150C16",
    "base": "#251927",
    "fl": "#1E121F",
@@ -240,6 +244,7 @@
     "#F5566C",
     "#9C1230"
    ],
+   "round": 1,
    "bg": "#190B0B",
    "base": "#2C1818",
    "fl": "#231112",
@@ -277,6 +282,7 @@
     "#FF9A52",
     "#B8460C"
    ],
+   "round": 1,
    "bg": "#180C06",
    "base": "#2A1A10",
    "fl": "#22130A",
@@ -300,6 +306,242 @@
     0.75,
     0.167,
     51
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Burnt copper",
+   "why": "a copper pot left on the stove, deeper and browner than #6",
+   "acc": "#C8692E",
+   "pressed": "#A9531F",
+   "on": "#1A0A03",
+   "tint": "#F3C7A6",
+   "icon": [
+    "#E58842",
+    "#A24C1C"
+   ],
+   "round": 2,
+   "bg": "#180C06",
+   "base": "#2A1910",
+   "fl": "#22130A",
+   "c_text": 5.07,
+   "c_line_bright": 2.05,
+   "c_line_dark": 4.98,
+   "c_line_track": 1.24,
+   "c_sheet": 4.43,
+   "c_tint": 10.87,
+   "nearest": [
+    [
+     "Coda",
+     11
+    ],
+    [
+     "Huddle",
+     11
+    ]
+   ],
+   "oklch": [
+    0.62,
+    0.14,
+    49
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Sunset",
+   "why": "peach running into rose, the sky as the lights go down",
+   "acc": "#FFB49A",
+   "grad": [
+    "#FFB36B",
+    "#E9506E"
+   ],
+   "pressed": "#E8977C",
+   "on": "#24080C",
+   "tint": "#FFDCCD",
+   "icon": [
+    "#FFBE6E",
+    "#EE5A78"
+   ],
+   "round": 2,
+   "bg": "#190C07",
+   "base": "#2B1912",
+   "fl": "#23120D",
+   "c_text": 5.24,
+   "c_line_bright": 4.52,
+   "c_line_dark": 11.07,
+   "c_line_track": 1.78,
+   "c_sheet": 9.79,
+   "c_tint": 13.09,
+   "nearest": [
+    [
+     "Homebase",
+     10
+    ],
+    [
+     "Shoebox",
+     11
+    ]
+   ],
+   "oklch": [
+    0.83,
+    0.095,
+    40
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Terracotta",
+   "why": "a clay pot, the softer, earthier cousin of #6",
+   "acc": "#C8735A",
+   "pressed": "#A85A43",
+   "on": "#1C0905",
+   "tint": "#F2CBBE",
+   "icon": [
+    "#E2967C",
+    "#AE5A42"
+   ],
+   "round": 2,
+   "bg": "#190B08",
+   "base": "#2B1913",
+   "fl": "#23120D",
+   "c_text": 5.55,
+   "c_line_bright": 2.24,
+   "c_line_dark": 5.48,
+   "c_line_track": 1.13,
+   "c_sheet": 4.84,
+   "c_tint": 11.24,
+   "nearest": [
+    [
+     "Coda",
+     10
+    ],
+    [
+     "Huddle",
+     10
+    ]
+   ],
+   "oklch": [
+    0.64,
+    0.114,
+    37
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Champagne",
+   "why": "a quiet premium tone, like the trim in an old theater",
+   "acc": "#DDBB86",
+   "pressed": "#C49F67",
+   "on": "#1C1407",
+   "tint": "#F3E3C6",
+   "icon": [
+    "#F3DDB0",
+    "#C8A36A"
+   ],
+   "round": 2,
+   "bg": "#150E04",
+   "base": "#261C0C",
+   "fl": "#1F1507",
+   "c_text": 10.0,
+   "c_line_bright": 4.23,
+   "c_line_dark": 10.36,
+   "c_line_track": 1.68,
+   "c_sheet": 9.19,
+   "c_tint": 13.25,
+   "nearest": [
+    [
+     "Homebase",
+     7
+    ],
+    [
+     "#2 Marquee gold",
+     11
+    ]
+   ],
+   "oklch": [
+    0.81,
+    0.079,
+    78
+   ]
+  },
+  {
+   "n": 11,
+   "name": "Slate rose",
+   "why": "dusty rose with grey in it, calm next to the bright apps",
+   "acc": "#C98595",
+   "pressed": "#AD6A7B",
+   "on": "#1E0A10",
+   "tint": "#F0CCD5",
+   "icon": [
+    "#DFA6B4",
+    "#A66878"
+   ],
+   "round": 2,
+   "bg": "#190B0E",
+   "base": "#2B181C",
+   "fl": "#231115",
+   "c_text": 6.57,
+   "c_line_bright": 2.7,
+   "c_line_dark": 6.56,
+   "c_line_track": 1.06,
+   "c_sheet": 5.82,
+   "c_tint": 11.44,
+   "nearest": [
+    [
+     "Reel",
+     11
+    ],
+    [
+     "Huddle",
+     12
+    ]
+   ],
+   "oklch": [
+    0.69,
+    0.086,
+    4
+   ]
+  },
+  {
+   "n": 12,
+   "name": "Dusk duotone",
+   "why": "ember orange melting into indigo, #6's warmth with a twist",
+   "acc": "#F0A4B4",
+   "grad": [
+    "#FF9A5C",
+    "#9277FF"
+   ],
+   "pressed": "#D8889A",
+   "on": "#1C0A02",
+   "tint": "#F9D6DE",
+   "icon": [
+    "#FFA060",
+    "#7F62FF"
+   ],
+   "round": 2,
+   "bg": "#190B0E",
+   "base": "#2B181C",
+   "fl": "#231115",
+   "c_text": 5.76,
+   "c_line_bright": 3.96,
+   "c_line_dark": 9.63,
+   "c_line_track": 1.55,
+   "c_sheet": 8.54,
+   "c_tint": 12.56,
+   "nearest": [
+    [
+     "#4 Neon orchid",
+     12
+    ],
+    [
+     "Vault",
+     12
+    ]
+   ],
+   "oklch": [
+    0.8,
+    0.092,
+    6
    ]
   }
  ],
@@ -340,5 +582,6 @@
    161
   ]
  },
- "pick": 2
+ "pick": 2,
+ "pick2": 12
 }
