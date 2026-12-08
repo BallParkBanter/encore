@@ -136,6 +136,12 @@ fn do_step(app: &Rc<App>, step: &str) -> bool {
                 p.tilted(o)
             }
         }
+        // A finger on the screen, as the window's touch watcher reports it (encore #17).
+        ("finger", _) => app.tilt.finger(match arg {
+            "down" => nura_player::Finger::Down,
+            "up" => nura_player::Finger::Up,
+            _ => nura_player::Finger::Move,
+        }),
         ("sheet", Some(p)) => p.open_sheet(),
         ("page", Some(p)) => p.sheet.show_page(arg),
         ("sheetclose", Some(p)) => p.sheet.close(),

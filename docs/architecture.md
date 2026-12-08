@@ -178,7 +178,7 @@ nura-design has no workspace file, each crate stands alone):
 | Module | Status |
 |---|---|
 | `engine` | Backroom 0.5.1's `mpv.rs`, plus: options from the app (`Opts::client_name`, `start`, `extra`), `set_library_path` instead of Backroom's env var, `set_drawing` (mpv `SKIP_RENDERING` while hidden), `set_video_decoding` (`vid=no` through `mpv_command_async`: the blocking call aborts mpv, because tearing the video output down waits for the render thread, which is the main thread), `tracks()` |
-| `tilt` | Backroom 0.5.1's `tilt.rs`; the fake-sensor bus is passed in (`Tilt::with_bus`) |
+| `tilt` | Backroom 0.5.1's `tilt.rs`; the fake-sensor bus is passed in (`Tilt::with_bus`). Since 0.1.2 (encore #17) a turn counts only after a 0.7 s hold and never under a finger (`Steady`, `Tilt::watch_touches`) |
 | `turn` | Backroom's full screen and turning rules as a tested state machine, plus `place_turned`. New: with the rotation lock off, when Phosh turns the window after Encore already turned the picture, Encore stops turning (it was turned twice in the VM) |
 | `rule`, `behind` | Backroom's play rule and the less-eager falling-behind check (backroom #10), unchanged |
 | `power` | new: `Visibility` (#2), `ScreenWatch` (#3), `Awake` (#4) |

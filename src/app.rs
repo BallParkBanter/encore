@@ -80,6 +80,8 @@ impl App {
             });
         }
         Start::wire(&app);
+        // No turning under a finger (encore #17).
+        app.tilt.watch_touches(&app.window);
         app.watch_power();
         app.keys();
         app
