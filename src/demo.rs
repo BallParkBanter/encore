@@ -114,7 +114,7 @@ fn do_step(app: &Rc<App>, step: &str) -> bool {
             }
         }
         // Recent row swipes (encore #16): `rdrag <row> <px>` (finger still down, px < 0 left),
-        // `rrelease <row>`, `undo`, `rows` (one line per row).
+        // `rrelease <row>`, `rswipe <row> <px> <ms>`, `undo`, `rows` (one line per row).
         ("rdrag", _) => {
             let mut it = arg.split_whitespace();
             let i = it.next().and_then(|x| x.parse().ok()).unwrap_or(0);
@@ -122,6 +122,13 @@ fn do_step(app: &Rc<App>, step: &str) -> bool {
             app.start.swipe.demo_drag(i, px);
         }
         ("rrelease", _) => app.start.swipe.demo_release(arg.parse().unwrap_or(0)),
+        // `rswipe <row> <px> <ms>`: a scripted finger to px in ms, then let go.
+        ("rswipe", _) => {
+            let v: Vec<f64> = arg.split_whitespace().filter_map(|x| x.parse().ok()).collect();
+            if let [i, px, ms] = v[..] {
+                app.start.swipe.demo_swipe(i as usize, px, ms);
+            }
+        }
         ("undo", _) => app.start.swipe.undo(),
         ("rows", _) => {
             for l in app.start.swipe.describe() {

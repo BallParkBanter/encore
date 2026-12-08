@@ -47,6 +47,7 @@ so window y = phone y - 30). Code: `src/swipe.rs`. Made-up rows for checks: `scr
 | Drag up or down | Scrolls the list, never moves a row (direction decided within GTK's drag threshold, 8 px, sideways only when abs(dx) > 1.5 abs(dy)) |
 | Drag starting in the left 24 px | Never moves a row (the edge back gesture's strip) |
 | Tap a row | Opens it as before |
+| Any drag that is not a row swipe (up, down, right, from the edge) | Never opens the row when let go (with a mouse it did before: GTK's tap fired after a drag) |
 | A second removal while the bar is up | The first becomes final, the bar starts its 5 s again (the prototype) |
 
 ## Differences, on purpose

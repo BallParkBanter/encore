@@ -16,8 +16,9 @@
 //! Gestures: one drag gesture on the list's frame (an ancestor of the scroller) in the capture
 //! phase, as Huddle's rows (row_swipe.rs). It decides the direction from the first few pixels
 //! (GTK's drag threshold, where the scroller takes the finger for itself): sideways only when
-//! |dx| > 1.5 |dy| and to the left; anything else is left to the scroller and the row's tap.
-//! A drag that starts in the left 24 px (the edge back gesture) never moves a row.
+//! |dx| > 1.5 |dy| and to the left; anything else is left to the scroller. A drag that starts
+//! in the left 24 px (the edge back gesture) never moves a row. A drag of any kind never ends as
+//! a tap that opens the row (claimed on release; with a finger the scroller takes it first).
 //!
 //! Cheap: the row's content keeps its size, only its position changes (GTK reuses its render
 //! node); the red area is one colour rect, the icon a path.
@@ -734,8 +735,10 @@ pub struct Swipe {
 #[derive(Default)]
 struct Touch {
     row: RefCell<Option<Rc<Row>>>,
-    /// 0 undecided, 1 the row follows, 2 not ours.
+    /// 0 undecided, 1 the row follows, 2 some other drag (never a tap), 3 not on a row.
     decided: Cell<u8>,
+    /// The touch may move the row (outside the edge strip, row at rest).
+    can_swipe: Cell<bool>,
 }
 
 impl Swipe {
@@ -936,14 +939,16 @@ impl Swipe {
                     .and_then(|root| h.compute_point(&root, &graphene::Point::new(x as f32, y as f32)))
                     .map(|p| f64::from(p.x()))
                     .unwrap_or(x);
-                let row = s.row_at(&h, x, y).filter(|r| !r.busy());
-                match row {
-                    Some(r) if in_window >= EDGE => {
+                match s.row_at(&h, x, y) {
+                    Some(r) => {
+                        // On a row: a swipe only from outside the edge strip and when the row
+                        // is at rest; any other drag is still watched, so it never ends as a tap.
+                        t.can_swipe.set(in_window >= EDGE && !r.busy());
                         t.row.replace(Some(r));
                     }
-                    _ => {
+                    None => {
                         t.row.replace(None);
-                        t.decided.set(2);
+                        t.decided.set(3);
                         g.set_state(gtk::EventSequenceState::Denied);
                     }
                 }
@@ -956,7 +961,7 @@ impl Swipe {
                 match t.decided.get() {
                     0 => match sideways(dx, dy, threshold) {
                         None => return,
-                        Some(true) if dx < 0.0 => {
+                        Some(true) if dx < 0.0 && t.can_swipe.get() => {
                             t.decided.set(1);
                             g.set_state(gtk::EventSequenceState::Claimed);
                             // The row moves with the finger: no hover or pressed look left on it.
@@ -971,9 +976,10 @@ impl Swipe {
                             }
                         }
                         Some(_) => {
-                            // A scroll, or a swipe to the right: not ours.
+                            // A scroll, a swipe to the right, a drag from the edge: not a row
+                            // swipe. The scroller (or the edge gesture) takes a finger from here;
+                            // with a mouse, the release is claimed so the row does not open.
                             t.decided.set(2);
-                            g.set_state(gtk::EventSequenceState::Denied);
                             return;
                         }
                     },
@@ -986,11 +992,16 @@ impl Swipe {
         }
         {
             let t = touch.clone();
-            drag.connect_drag_end(move |_, _, _| {
+            drag.connect_drag_end(move |g, _, _| {
                 let row = t.row.take();
-                if let (Some(row), 1) = (row, t.decided.get()) {
-                    row.release();
-                }
+                match (row, t.decided.get()) {
+                    (Some(row), 1) => row.release(),
+                    // A drag is never a tap: claimed on release, the row's tap is cancelled.
+                    (Some(_), 2) => {
+                        g.set_state(gtk::EventSequenceState::Claimed);
+                    }
+                    _ => {}
+                };
                 t.decided.set(0);
             });
         }
@@ -1102,6 +1113,29 @@ impl Swipe {
         if let Some(r) = self.visible_row(i) {
             r.drag_to(px);
         }
+    }
+
+    /// Row `i` swiped by a scripted finger: to `px` in `ms` (eased like the prototype's
+    /// recorder, one step per frame), then let go. Frame numbers as for a real swipe.
+    pub fn demo_swipe(self: &Rc<Self>, i: usize, px: f64, ms: f64) {
+        let Some(r) = self.visible_row(i) else { return };
+        self.probe_start();
+        let t0 = Cell::new(0i64);
+        let row = r.clone();
+        r.wrapper.add_tick_callback(move |_, clock| {
+            let now = clock.frame_time();
+            if t0.get() == 0 {
+                t0.set(now);
+            }
+            let k = (secs(t0.get(), now) * 1000.0 / ms.max(1.0)).min(1.0);
+            let e = if k < 0.5 { 2.0 * k * k } else { 1.0 - (-2.0 * k + 2.0).powi(2) / 2.0 };
+            row.drag_to(px * e);
+            if k >= 1.0 {
+                row.release();
+                return glib::ControlFlow::Break;
+            }
+            glib::ControlFlow::Continue
+        });
     }
 
     pub fn demo_release(&self, i: usize) {
