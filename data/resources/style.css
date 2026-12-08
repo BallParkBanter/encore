@@ -24,10 +24,21 @@ window.encore, window.encore > contents { background: #000; color: #FEF8F4; }
 .btn-gr:active { background: alpha(#FEF8F4, 0.20); }
 .lbl { font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; color: alpha(#FEF8F4, 0.6); }
 .recent { border-radius: 20px; background: alpha(#180C06, 0.46); box-shadow: inset 0 1px 0 alpha(#F3C7A6, 0.32); }
-.recent > row, .recent row { padding: 10px 12px; background: none; border-bottom: 1px solid alpha(#FFFFFF, 0.07); min-height: 0; }
+.recent > row, .recent row { padding: 0; background: none; border-bottom: 1px solid alpha(#FFFFFF, 0.07); min-height: 0; }
 .recent row:last-child { border-bottom: none; }
 .recent row:active { background: alpha(#FEF8F4, 0.06); }
 list.recent { background: transparent; }
+/* encore #16: swipe left to remove (mockups/2026-12-08-swipe-remove/motion/index.html) */
+.recent .rr { padding: 10px 12px; }
+.recent .rr.mv { background: rgb(30, 16, 9); }
+.recent row.gone { border-bottom-width: 0; }
+.swipe-lbl { font-size: 12.5px; font-weight: 650; color: #fff; }
+.undo-bar { border-radius: 24px; padding: 0 8px 0 20px; }
+.undo-msg { font-size: 15px; color: #FEF8F4; }
+.undo-n { font-size: 11.5px; font-weight: 700; font-feature-settings: "tnum"; color: alpha(#FEF8F4, 0.85); }
+.encore button.undo { background: #C8692E; color: #1A0A03; border-radius: 16px; padding: 7px 16px; min-height: 0; min-width: 0;
+  font-family: Figtree; font-weight: 700; font-size: 15px; box-shadow: none; border: none; }
+.encore button.undo:active { background: #A9531F; }
 .th2 { border-radius: 10px; background: #2A1910; }
 .badge { font-size: 10.5px; font-weight: 700; background: alpha(#000, 0.62); padding: 1px 5px; border-radius: 7px; color: #fff; }
 .rt-title { font-weight: 600; font-size: 15px; }

@@ -51,6 +51,7 @@
     <mediatype>video/webm</mediatype>
   </provides>
   <releases>
+    <release version="0.1.3" date="2026-12-08"><description><p>Swipe a video in Recent to the left to remove it. Undo brings it back for 5 seconds. It also forgets where you stopped; the video file itself stays.</p></description></release>
     <release version="0.1.2" date="2026-12-08"><description><p>Turning the phone is calmer: the picture turns only after the phone has been held sideways for a moment, and never while a finger is on the screen.</p></description></release>
     <release version="0.1.1" date="2026-12-07"><description><p>The new app icon: a copper glass player.</p></description></release>
     <release version="0.1.0" date="2026-12-07">

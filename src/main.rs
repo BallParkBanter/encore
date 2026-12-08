@@ -9,6 +9,7 @@ mod player;
 mod sheet;
 mod source;
 mod start;
+mod swipe;
 mod ui;
 
 use std::cell::RefCell;
@@ -57,6 +58,8 @@ fn main() -> glib::ExitCode {
                 return a;
             }
             let a = app::App::new(g);
+            // NURA_FRAME_LOG: frame timing (off unless set; encore #16 checks).
+            nura_ui::perf::install(&a.window);
             app.replace(Some(a.clone()));
             a
         }

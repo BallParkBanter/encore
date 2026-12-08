@@ -1,5 +1,6 @@
 //! The start screen (mockup phone 10): Encore opened without a file. Open file, Open address
-//! (encore #12, a simple address box for now), and Recent with resume bars.
+//! (encore #12, a simple address box for now), and Recent with resume bars. Swipe a Recent row
+//! left to remove it, with Undo for 5 s (encore #16, `swipe.rs`).
 
 use std::rc::Rc;
 
@@ -11,6 +12,7 @@ use nura_ui::free::{place, rgba};
 use nura_ui::Free;
 
 use crate::app::App;
+use crate::swipe::Swipe;
 use crate::ui::{circ, day_text, hbox, icon_text_button, label, vbox};
 
 /// Shown in the list (newest first).
@@ -29,6 +31,7 @@ pub struct Start {
     scroller: gtk::ScrolledWindow,
     list: gtk::ListBox,
     empty: gtk::Label,
+    pub swipe: Rc<Swipe>,
 }
 
 impl Start {
@@ -61,6 +64,8 @@ impl Start {
         let empty = label("Nothing played yet. Open a video from Files, or tap Open file.", &["empty"]);
         empty.set_wrap(true);
         empty.set_xalign(0.0);
+        let swipe = Swipe::new();
+        swipe.attach(&frame);
         for w in [
             more.upcast_ref::<gtk::Widget>(),
             big.upcast_ref(),
@@ -69,6 +74,7 @@ impl Start {
             recent_lbl.upcast_ref(),
             frame.upcast_ref(),
             empty.upcast_ref(),
+            swipe.bar.root.upcast_ref(),
         ] {
             root.add(w);
         }
@@ -85,6 +91,7 @@ impl Start {
             scroller,
             list,
             empty,
+            swipe,
         });
         let w = Rc::downgrade(&s);
         s.root.on_layout(move |_, wd, ht| {
@@ -113,6 +120,12 @@ impl Start {
         place(&self.frame, 12.0, 236.0, lw, nat.min(avail));
         let eh = self.empty.measure(gtk::Orientation::Vertical, lw as i32).1 as f64;
         place(&self.empty, 12.0, 236.0, lw, eh);
+        // The Undo bar: 24 px from the sides, 48 high, its bottom 28 px above the window's
+        // (the prototype's top 700 on the 800 px phone), slid down while it comes and goes.
+        if self.swipe.bar.root.is_visible() {
+            let y = h - 28.0 - 48.0 + self.swipe.bar.offset();
+            place(&self.swipe.bar.root, 24.0, y, w - 48.0, 48.0);
+        }
     }
 
     pub fn wire(app: &Rc<App>) {
@@ -129,6 +142,36 @@ impl Start {
                 ask_address(&a);
             }
         });
+        // Removing from Recent forgets the resume point too (one saved entry); the video
+        // file is never touched. Final after 5 s: its cached picture goes as well.
+        let (w1, w2) = (Rc::downgrade(app), Rc::downgrade(app));
+        s.swipe.set_store(
+            move |key| {
+                let a = w1.upgrade()?;
+                let mut st = a.store.borrow_mut();
+                let taken = st.take(key);
+                if let Err(err) = st.save() {
+                    tracing::warn!("positions: save failed: {err}");
+                }
+                taken
+            },
+            move |i, e| {
+                let Some(a) = w2.upgrade() else { return };
+                let mut st = a.store.borrow_mut();
+                st.insert_at(i, e);
+                if let Err(err) = st.save() {
+                    tracing::warn!("positions: save failed: {err}");
+                }
+            },
+            |e| {
+                // Only Encore's own picture cache; nothing else is ever deleted.
+                if let Some(t) = e.thumb.as_deref().map(std::path::Path::new) {
+                    if t.starts_with(crate::app::thumbs_dir()) && t.is_file() {
+                        let _ = std::fs::remove_file(t);
+                    }
+                }
+            },
+        );
         let w = Rc::downgrade(app);
         s.more.connect_clicked(move |_| {
             if let Some(a) = w.upgrade() {
@@ -139,6 +182,7 @@ impl Start {
 
     /// Rebuild the recent list from the store.
     pub fn refresh(&self, app: &Rc<App>) {
+        self.swipe.clear();
         while let Some(c) = self.list.first_child() {
             self.list.remove(&c);
         }
@@ -146,7 +190,7 @@ impl Start {
         self.empty.set_visible(entries.is_empty());
         self.frame.set_visible(!entries.is_empty());
         for e in entries {
-            let r = recent_row(&e);
+            let r = self.swipe.wrap(&recent_row(&e), &e.key).list_row.clone();
             let w = Rc::downgrade(app);
             let gesture = gtk::GestureClick::new();
             gesture.connect_released(move |_, _, _, _| {
@@ -161,9 +205,8 @@ impl Start {
     }
 }
 
-fn recent_row(e: &Entry) -> gtk::ListBoxRow {
-    let row = gtk::ListBoxRow::new();
-    row.set_activatable(true);
+/// A row's content: picture and text (`swipe.rs` puts it into a swipeable list row).
+fn recent_row(e: &Entry) -> gtk::Box {
     let b = hbox(12, &[]);
     // The picture, 104x58, with the resume bar or the length.
     let th = gtk::Overlay::new();
@@ -241,8 +284,7 @@ fn recent_row(e: &Entry) -> gtk::ListBoxRow {
     line3.set_ellipsize(gtk::pango::EllipsizeMode::End);
     t.append(&line3);
     b.append(&t);
-    row.set_child(Some(&b));
-    row
+    b
 }
 
 /// Video files, through the file chooser portal in the Flatpak.

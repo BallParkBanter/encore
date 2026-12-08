@@ -11,6 +11,8 @@
 //!   accelerometer and the screen-off signals on other D-Bus addresses (fake signals).
 //! * `ENCORE_DEMO_PLAY_ANY=1`: skip the play rule (speed checks of heavy clips).
 //! * `ENCORE_DEMO_MPV_OPTS="k=v,k=v"`: extra mpv options (tests).
+//! * `NURA_FRAME_LOG=1`: frame timing once a second, and one `perf swipe ...` line per Recent
+//!   swipe, spring back and Undo (encore #16).
 
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
@@ -110,6 +112,22 @@ fn do_step(app: &Rc<App>, step: &str) -> bool {
             if let Some(e) = e {
                 app.open_entry(&e);
             }
+        }
+        // Recent row swipes (encore #16): `rdrag <row> <px>` (finger still down, px < 0 left),
+        // `rrelease <row>`, `undo`, `rows` (one line per row).
+        ("rdrag", _) => {
+            let mut it = arg.split_whitespace();
+            let i = it.next().and_then(|x| x.parse().ok()).unwrap_or(0);
+            let px = it.next().and_then(|x| x.parse().ok()).unwrap_or(0.0);
+            app.start.swipe.demo_drag(i, px);
+        }
+        ("rrelease", _) => app.start.swipe.demo_release(arg.parse().unwrap_or(0)),
+        ("undo", _) => app.start.swipe.undo(),
+        ("rows", _) => {
+            for l in app.start.swipe.describe() {
+                println!("{l}");
+            }
+            println!("bar up {} pending {}", app.start.swipe.bar.is_up(), app.start.swipe.pending());
         }
         ("hide", _) => force_hidden(app, Some(true)),
         ("show", _) => force_hidden(app, Some(false)),
