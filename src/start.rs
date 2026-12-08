@@ -144,7 +144,7 @@ impl Start {
         });
         // Removing from Recent forgets the resume point too (one saved entry); the video
         // file is never touched. Final after 5 s: its cached picture goes as well.
-        let (w1, w2) = (Rc::downgrade(app), Rc::downgrade(app));
+        let (w1, w2, w3) = (Rc::downgrade(app), Rc::downgrade(app), Rc::downgrade(app));
         s.swipe.set_store(
             move |key| {
                 let a = w1.upgrade()?;
@@ -163,11 +163,17 @@ impl Start {
                     tracing::warn!("positions: save failed: {err}");
                 }
             },
-            |e| {
+            move |e| {
                 // Only Encore's own picture cache; nothing else is ever deleted.
                 if let Some(t) = e.thumb.as_deref().map(std::path::Path::new) {
                     if t.starts_with(crate::app::thumbs_dir()) && t.is_file() {
                         let _ = std::fs::remove_file(t);
+                    }
+                }
+                // The last one gone: the "Nothing played yet" text.
+                if let Some(a) = w3.upgrade() {
+                    if a.store.borrow().is_empty() {
+                        a.start.refresh(&a);
                     }
                 }
             },
