@@ -1,6 +1,6 @@
 //! Line icons from the mockup (mockups/2026-12-06-first-version/src/index.html `<defs>`, 24x24),
-//! drawn with GSK paths in the widget's CSS colour (as Backroom's `ui/icon.rs`), so they stay
-//! sharp at every size and follow the colour of the button they sit in.
+//! drawn with GSK paths in the widget's CSS color (as Backroom's `ui/icon.rs`), so they stay
+//! sharp at every size and follow the color of the button they sit in.
 
 use std::cell::{Cell, RefCell};
 

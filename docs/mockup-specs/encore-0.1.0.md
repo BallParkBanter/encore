@@ -1,13 +1,13 @@
 # Encore 0.1.0: the mockup in numbers (encore #1)
 
 Source: `mockups/2026-12-06-first-version/src/index.html` (sizes, Backroom 0.5.0's player in the
-Homefront look) recoloured in Bo's color 7, Burnt copper (`mockups/2026-12-07-colors`, option 7).
+Homefront look) recolored in Bo's color 7, Burnt copper (`mockups/2026-12-07-colors`, option 7).
 The copper version of every phone, for side-by-sides: `mockups/2026-12-07-copper/render.sh`.
 
 Window coordinates: the phone is 360x800 with a 30 px status bar and a 24 px home bar, so the
 app window is 360x746 and a mockup y becomes y - 30. Turned full screen: 800x360.
 
-## Colours
+## Colors
 
 | What | Value | From |
 |---|---|---|
@@ -64,7 +64,7 @@ app window is 360x746 and a mockup y becomes y - 30. Turned full screen: 800x360
 | Resume chip | 6 s, Start over seeks to 0 (whole chip is the target) | VM tap |
 | ... | the sheet; the video keeps playing behind it; tap the dim part or swipe the sheet down to close | VM taps |
 | Speed | 0.5, 0.75, 1, 1.25, 1.5, 2 (pitch kept) | VM tap |
-| Audio track | list with checks; undecodable tracks (Apple's APAC) are greyed and skipped at start | HEVC test clip |
+| Audio track | list with checks; undecodable tracks (Apple's APAC) are grayed and skipped at start | HEVC test clip |
 | Subtitles | Off, file tracks, matching .srt, Load a subtitle file..., size, timing | step script |
 | Loop | mpv loop-file | step script |
 | Info | live numbers (video chip, decoding, frames, cache, connection, screen-off pause) | step script |

@@ -21,7 +21,7 @@
 //! a tap that opens the row (claimed on release; with a finger the scroller takes it first).
 //!
 //! Cheap: the row's content keeps its size, only its position changes (GTK reuses its render
-//! node); the red area is one colour rect, the icon a path.
+//! node); the red area is one color rect, the icon a path.
 
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
@@ -192,7 +192,7 @@ struct St {
     /// Width of the red area at the right.
     red_w: f64,
     armed: bool,
-    /// Last arm or disarm (µs), the colour mix and the icon place at that moment.
+    /// Last arm or disarm (µs), the color mix and the icon place at that moment.
     toggle_at: i64,
     color_from: f64,
     pos_from: f64,
@@ -481,7 +481,7 @@ impl Row {
                 l.probe_end("swipe back");
             }
         }
-        // Arm and disarm details: colour, icon jump, pop, ring.
+        // Arm and disarm details: color, icon jump, pop, ring.
         let s = self.st.borrow();
         let t = secs(s.toggle_at, now);
         if s.toggle_at != 0 && t < RING_S.max(POP_S).max(JUMP_S).max(RED_S) {
@@ -875,7 +875,7 @@ impl Swipe {
             });
         }
         {
-            // The slot: the icon over the label, centred; the icon pops, the ring ticks.
+            // The slot: the icon over the label, centered; the icon pops, the ring ticks.
             let weak = Rc::downgrade(&row);
             ab.on_layout(move |_, w, h| {
                 let Some(r) = weak.upgrade() else { return };
@@ -996,7 +996,7 @@ impl Swipe {
                 let row = t.row.take();
                 match (row, t.decided.get()) {
                     (Some(row), 1) => row.release(),
-                    // A drag is never a tap: claimed on release, the row's tap is cancelled.
+                    // A drag is never a tap: claimed on release, the row's tap is canceled.
                     (Some(_), 2) => {
                         g.set_state(gtk::EventSequenceState::Claimed);
                     }

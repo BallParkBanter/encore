@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Looks check (mockup-to-phone step 3.1): Encore's measured geometry and colours against the
-mockup's numbers (docs/mockup-specs/encore-0.1.0.md). Pass = within 1 px / a small colour
+"""Looks check (mockup-to-phone step 3.1): Encore's measured geometry and colors against the
+mockup's numbers (docs/mockup-specs/encore-0.1.0.md). Pass = within 1 px / a small color
 tolerance.
     scripts/measure-looks.py SHOTS_DIR LOG:screen,screen ... > report
 Each LOG is the output of an ENCORE_DEMO_STEPS run whose `geom` steps came in the order of the
-screens given. Colours are read from SHOTS_DIR/<screen>.png (2x window shots)."""
+screens given. Colors are read from SHOTS_DIR/<screen>.png (2x window shots)."""
 import os, re, sys
 from PIL import Image
 
@@ -26,7 +26,7 @@ EXPECT = {
            "pill": (96, 294, 608, 52), "f_back": (12, 12, 44, 44), "f_exit": (744, 12, 44, 44),
            "f_name": (64, 16, None, None), "picture": (80, 0, 640, 360)},
 }
-# Colour probes on the 2x shots: (screen, x, y in 1x window coords, expected hex, what)
+# Color probes on the 2x shots: (screen, x, y in 1x window coords, expected hex, what)
 COLOURS = [
     ("p4", None, None, "#F18E55", "played part of the line (lighter copper)"),
     ("p10", 24, 150, "#C8692E", "Open file button (accent)"),
@@ -74,7 +74,7 @@ for scr, x, y, hx, what in COLOURS:
         continue
     im = Image.open(p).convert("RGB"); want = hexrgb(hx)
     if x is None:
-        # Search the screen for the colour (the line's played part, the selected speed).
+        # Search the screen for the color (the line's played part, the selected speed).
         found = any(near(c, want, 6) for _, c in im.getcolors(1 << 20) or [])
         got = hx if found else "not found"; ok = found
     else:

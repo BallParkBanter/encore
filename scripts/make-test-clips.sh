@@ -4,7 +4,7 @@
 #   scripts/make-test-clips.sh [DIR]     (default ~/build/encore-media)
 # 1. Lake test 1080p H264.mp4        H.264 High 1920x1080 30 fps, 8 Mbit/s, AAC stereo, 2 min,
 #    with "Lake test 1080p H264.en.srt" next to it (a matching subtitle file)
-# 2. Coast test 1080p HEVC 10-bit.mov HEVC Main 10 1920x1080 30 fps, HLG colours like an iPhone,
+# 2. Coast test 1080p HEVC 10-bit.mov HEVC Main 10 1920x1080 30 fps, HLG colors like an iPhone,
 #    with TWO audio tracks: the first (default) one tagged with an unknown codec ("apac", like
 #    Apple's spatial audio, which no Linux decoder plays), the second plain AAC; 1 min
 # 3. Aurora test 4K.mp4               H.264 3840x2160 30 fps, 10 s (too heavy for the phone)

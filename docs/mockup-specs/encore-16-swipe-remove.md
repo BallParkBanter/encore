@@ -20,7 +20,7 @@ so window y = phone y - 30). Code: `src/swipe.rs`. Made-up rows for checks: `scr
 | Label | "Remove" 12.5 px, weight 650, 3 px under the icon | same |
 | Slot opacity | `min(1, w / 60)` | same |
 | Icon pop (arming only) | 1 -> 1.35 (45 %) -> 1, 0.28 s, `cubic-bezier(.3,1.6,.5,1)` per segment | same |
-| Ring tick (arm and disarm) | 44 px, 2 px white 80 %, scale 0.5 -> 1.6, opacity 0.9 -> 0, 0.38 s ease-out, centre (40, h/2 - 6) of the slot | same |
+| Ring tick (arm and disarm) | 44 px, 2 px white 80 %, scale 0.5 -> 1.6, opacity 0.9 -> 0, 0.38 s ease-out, center (40, h/2 - 6) of the slot | same |
 | Spring back | `d0 * exp(-t/0.12) * cos(2 pi t / 0.62)`, ends after 0.6 s; red follows `min(0, v)` | same formula |
 | Slide off | to -400 px (of 336) in 0.26 s, `cubic-bezier(.4,0,1,1)`; red grows to the full row | -400/336 of the width, same curve |
 | Gap closes | from 0.28 s: height to 0 in 0.34 s `cubic-bezier(.3,0,.2,1)`; red opacity to 0 in 0.2 s | same |
@@ -53,5 +53,5 @@ so window y = phone y - 30). Code: `src/swipe.rs`. Made-up rows for checks: `scr
 ## Differences, on purpose
 
 - The release ignores speed, as in the prototype (a fast short flick springs back).
-- A lost touch (cancelled gesture) always springs back, never removes.
+- A lost touch (canceled gesture) always springs back, never removes.
 - Closing Encore while the bar is up keeps the removal (it is saved at once; Undo writes it back).

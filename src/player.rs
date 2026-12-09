@@ -1,6 +1,6 @@
 //! The player screen (encore #1): the picture, the controls floating over it, the line with
 //! its bubble, the resume chip, the waiting and can't-play cards, full screen and turning,
-//! and the battery behaviours (#2, #3, #4). Sizes are Backroom 0.5.0's player in the
+//! and the battery behaviors (#2, #3, #4). Sizes are Backroom 0.5.0's player in the
 //! Homefront look, in Burnt copper (docs/mockup-specs/encore-0.1.0.md).
 //!
 //! Everything lives in one [`Free`] (`root`) that the window lays out turned by 90 degrees
